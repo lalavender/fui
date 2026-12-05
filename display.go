@@ -163,6 +163,50 @@ func presenceColor(t *Theme, p Presence) ui.Color {
 	return t.C.NeutralForeground3
 }
 
+// PresenceBadgeProps change how a presence badge looks. The zero value is
+// 20 DIPs across.
+type PresenceBadgeProps struct {
+	// Size is its width and height, 20 when zero.
+	Size float32
+}
+
+// PresenceBadge shows whether a person is online, away, busy or offline,
+// as a circle with a symbol.
+func PresenceBadge(c *Context, p Presence, props ...PresenceBadgeProps) ui.Element {
+	if p == PresenceNone {
+		return ui.Box(c.Context)
+	}
+	opts := PresenceBadgeProps{}
+	if len(props) > 0 {
+		opts = props[0]
+	}
+	t := c.Theme
+	size := opts.Size
+	if size <= 0 {
+		size = 20
+	}
+	bg, icon, name := t.C.NeutralBackground3, (*ui.SVG)(nil), "Offline"
+	switch p {
+	case PresenceOnline:
+		bg, icon, name = t.C.SuccessSolid, Checkmark, "Available"
+	case PresenceAway:
+		bg, icon, name = t.C.WarningSolid, Clock, "Away"
+	case PresenceBusy:
+		bg, icon, name = t.C.DangerSolid, Subtract, "Busy"
+	}
+	e := ui.Box(c.Context).Size(size, size).Shrink(0).Radius(t.R.Circular).
+		Background(bg).Label(name)
+	if p == PresenceOffline {
+		e.Border(1, t.C.NeutralStroke1)
+	}
+	e.Children(func() {
+		if icon != nil {
+			ui.Icon(c.Context, icon).FontSize(size * 0.6).TextColor(t.C.BrandText)
+		}
+	})
+	return e
+}
+
 // FacepileProps change how a facepile looks. The zero value shows four
 // avatars and counts the rest.
 type FacepileProps struct {
@@ -311,9 +355,16 @@ func badgeFace(t *Theme, color BadgeColor) (bg, fg ui.Color) {
 		return t.C.NeutralBackgroundInvert, t.C.NeutralForegroundInvert
 	case BadgeBrand:
 		return t.C.BrandBackground, t.C.BrandText
+	case BadgeDanger:
+		return t.C.DangerSolid, t.C.BrandText
+	case BadgeSuccess:
+		return t.C.SuccessSolid, t.C.BrandText
+	case BadgeWarning:
+		return t.C.WarningSolid, t.C.BrandText
+	case BadgeInfo:
+		return t.C.InfoSolid, t.C.BrandText
 	}
-	fg, _, _ = badgeTone(t, color)
-	return fg, t.C.NeutralBackground1
+	return t.C.NeutralBackgroundInvert, t.C.NeutralForegroundInvert
 }
 
 // CounterBadgeProps change how a counter badge looks. The zero value is
@@ -629,7 +680,7 @@ func itemRow(c *Context, t *Theme, r ui.ListRow, height float32, label string) u
 // groupHeader builds the header of a section of a grouped list.
 func groupHeader(c *Context, t *Theme, header string) ui.Element {
 	e := ui.Row(c.Context).Padding(8, 12, 4).FillWidth().Shrink(0)
-	e.Background(t.C.NeutralBackground1).AlignItems(ui.Center)
+	e.AlignItems(ui.Center)
 	e.Children(func() {
 		txt := t.T.Caption1.Apply(ui.Text(c.Context, header))
 		txt.FontWeight(WeightSemibold).TextColor(t.C.NeutralForeground3).SingleLine()
@@ -766,7 +817,12 @@ func Skeleton(c *Context, p ...SkeletonProps) ui.Element {
 	if radius <= 0 {
 		radius = t.R.Small
 	}
-	e := ui.Box(c.Context).Height(height).Radius(radius).Background(t.C.NeutralBackground3)
+	// The recess of the light theme is too dark to see on the dark one.
+	fill := t.C.NeutralBackground3
+	if t.Dark {
+		fill = t.C.NeutralStroke3
+	}
+	e := ui.Box(c.Context).Height(height).Radius(radius).Background(fill)
 	if props.Width > 0 {
 		e.Width(props.Width)
 	} else {

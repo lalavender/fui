@@ -157,3 +157,13 @@ func TestCardSelected(t *testing.T) {
 		t.Error("an interactive card does not take the focus")
 	}
 }
+
+func TestPresenceBadgeIsNamed(t *testing.T) {
+	tt := ui.NewTester(func(c *ui.Context) {
+		fc := New(c, Light())
+		PresenceBadge(fc, PresenceAway)
+	}, 80, 80)
+	if a, ok := tt.Access("Away"); !ok || a.Bounds.W == 0 {
+		t.Fatalf("presence badge is not named Away: %+v", a)
+	}
+}

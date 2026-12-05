@@ -66,19 +66,24 @@ type Colors struct {
 	CompoundBackground      ui.Color
 	CompoundBackgroundHover ui.Color
 
-	// Status, each with a background and a line.
+	// Status, each with a background, a line, and a solid face for a
+	// filled badge.
 	DangerForeground  ui.Color
 	DangerBackground  ui.Color
 	DangerBorder      ui.Color
+	DangerSolid       ui.Color
 	SuccessForeground ui.Color
 	SuccessBackground ui.Color
 	SuccessBorder     ui.Color
+	SuccessSolid      ui.Color
 	WarningForeground ui.Color
 	WarningBackground ui.Color
 	WarningBorder     ui.Color
+	WarningSolid      ui.Color
 	InfoForeground    ui.Color
 	InfoBackground    ui.Color
 	InfoBorder        ui.Color
+	InfoSolid         ui.Color
 
 	// Overlays.
 	Shadow      ui.Color
@@ -257,15 +262,19 @@ func palette(dark bool) Colors {
 			DangerForeground:  hex("#ff99a4"),
 			DangerBackground:  hex("#3f1011"),
 			DangerBorder:      hex("#d13438"),
+			DangerSolid:       hex("#d13438"),
 			SuccessForeground: hex("#54b054"),
 			SuccessBackground: hex("#052505"),
 			SuccessBorder:     hex("#54b054"),
+			SuccessSolid:      hex("#107c10"),
 			WarningForeground: hex("#fce100"),
 			WarningBackground: hex("#433519"),
 			WarningBorder:     hex("#fce100"),
+			WarningSolid:      hex("#f7630c"),
 			InfoForeground:    hex("#479ef5"),
 			InfoBackground:    hex("#082338"),
 			InfoBorder:        hex("#0f6cbd"),
+			InfoSolid:         hex("#0f6cbd"),
 
 			Shadow:      ui.RGBA(0, 0, 0, 0.28),
 			ShadowHeavy: ui.RGBA(0, 0, 0, 0.40),
@@ -314,15 +323,19 @@ func palette(dark bool) Colors {
 		DangerForeground:  hex("#b10e1c"),
 		DangerBackground:  hex("#fdf3f4"),
 		DangerBorder:      hex("#d13438"),
+		DangerSolid:       hex("#d13438"),
 		SuccessForeground: hex("#107c10"),
 		SuccessBackground: hex("#f1faf1"),
 		SuccessBorder:     hex("#107c10"),
+		SuccessSolid:      hex("#107c10"),
 		WarningForeground: hex("#bc4b09"),
 		WarningBackground: hex("#fff9f5"),
 		WarningBorder:     hex("#f7630c"),
+		WarningSolid:      hex("#f7630c"),
 		InfoForeground:    hex("#0f6cbd"),
 		InfoBackground:    hex("#ebf3fc"),
 		InfoBorder:        hex("#cfe4fa"),
+		InfoSolid:         hex("#0f6cbd"),
 
 		Shadow:      ui.RGBA(0, 0, 0, 0.14),
 		ShadowHeavy: ui.RGBA(0, 0, 0, 0.24),

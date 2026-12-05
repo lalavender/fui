@@ -3,9 +3,10 @@ package fui
 import "github.com/egoist/mygo/ui"
 
 // Text shows a run of text in the body1 step of the ramp.
-func Text(c *Context, s string) ui.Element {
-	return step(c, c.Theme.T.Body1, s)
-}
+func Text(c *Context, s string) ui.Element { return Body1(c, s) }
+
+// Body1 shows body text, the ramp's default step.
+func Body1(c *Context, s string) ui.Element { return step(c, c.Theme.T.Body1, s) }
 
 // Caption2 shows the smallest text of the ramp, as metadata that hugs a
 // control.
