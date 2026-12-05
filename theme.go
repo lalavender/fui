@@ -67,9 +67,9 @@ type Colors struct {
 	CompoundBackgroundHover ui.Color
 
 	// Status, each with a background and a line.
-	DangerForeground ui.Color
-	DangerBackground ui.Color
-	DangerBorder     ui.Color
+	DangerForeground  ui.Color
+	DangerBackground  ui.Color
+	DangerBorder      ui.Color
 	SuccessForeground ui.Color
 	SuccessBackground ui.Color
 	SuccessBorder     ui.Color
@@ -119,18 +119,18 @@ func (s TextStyle) Apply(e ui.Element) ui.Element {
 
 // TypeRamp is the Fluent 2 type ramp.
 type TypeRamp struct {
-	Caption2     TextStyle
-	Caption1     TextStyle
-	Body1        TextStyle
-	Body1Strong  TextStyle
-	Body2        TextStyle
-	Subtitle1    TextStyle
-	Subtitle2    TextStyle
-	Title1       TextStyle
-	Title2       TextStyle
-	Title3       TextStyle
-	LargeTitle   TextStyle
-	Display      TextStyle
+	Caption2    TextStyle
+	Caption1    TextStyle
+	Body1       TextStyle
+	Body1Strong TextStyle
+	Body2       TextStyle
+	Subtitle1   TextStyle
+	Subtitle2   TextStyle
+	Title1      TextStyle
+	Title2      TextStyle
+	Title3      TextStyle
+	LargeTitle  TextStyle
+	Display     TextStyle
 }
 
 // FontWeights of Fluent 2.
