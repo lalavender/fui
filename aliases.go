@@ -42,3 +42,9 @@ func RadioButton[T comparable](c *Context, selected *T, value T, label string, p
 	props := firstProp(p)
 	return radioOption(c, c.Theme, selected, RadioOption[T]{Value: value, Label: label}, props.Disabled)
 }
+
+// BreadcrumbBar is the reference project's name for the path of links
+// above a page, which Breadcrumb draws.
+func BreadcrumbBar(c *Context, items []string, chosen *int, p ...BreadcrumbProps) ui.Element {
+	return Breadcrumb(c, items, chosen, p...)
+}
