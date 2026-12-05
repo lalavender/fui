@@ -35,25 +35,6 @@ func TestDialogOpensAndClosesWithEscape(t *testing.T) {
 	}
 }
 
-func TestDialogKeepsOpenWhenBackdropDoesNotClose(t *testing.T) {
-	open := true
-	tt := ui.NewTester(func(c *ui.Context) {
-		fc := New(c, Light())
-		Dialog(fc, &open, "Unsaved changes", func() {
-			Text(fc, "Save before closing.")
-		}, DialogProps{CloseOnBackdrop: false})
-	}, 640, 480)
-	tt.Advance(10 * time.Millisecond)
-	if !tt.HasText("Save before closing.") {
-		t.Fatalf("dialog body missing, texts %v", tt.Texts())
-	}
-	tt.ClickAt(4, 4)
-	tt.Advance(10 * time.Millisecond)
-	if !open {
-		t.Fatal("a press on the backdrop closed the dialog")
-	}
-}
-
 func TestMenuButtonChoosesItem(t *testing.T) {
 	chosen := ""
 	tt := ui.NewTester(func(c *ui.Context) {

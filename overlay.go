@@ -6,27 +6,23 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// DialogProps change how a dialog looks or acts. A dialog called without
-// props closes when its backdrop is pressed; giving props hands that to
-// CloseOnBackdrop, whose zero value keeps the dialog open, as one with
-// unsaved changes does.
+// DialogProps change how a dialog looks or acts. The zero value is a 480
+// DIP dialog that closes on a press on its backdrop.
 type DialogProps struct {
 	// Subtitle is a second, quieter line under the title.
 	Subtitle string
 	// Width is the panel's width, 480 when zero.
 	Width float32
-	// CloseOnBackdrop closes the dialog on a press on its backdrop.
-	CloseOnBackdrop bool
 }
 
 // Dialog creates a Fluent modal dialog over the window while *open is
 // true, with a title, an optional subtitle and a body that builds its own
 // content and actions. Escape and a press on the backdrop set *open to
-// false, unless CloseOnBackdrop keeps the press from closing it. It
+// false. It
 // returns the panel, or the zero element while closed.
 func Dialog(c *Context, open *bool, title string, body func(), p ...DialogProps) ui.Element {
 	t := c.Theme
-	props := DialogProps{CloseOnBackdrop: len(p) == 0}
+	props := DialogProps{}
 	if len(p) > 0 {
 		props = p[0]
 	}
@@ -36,10 +32,6 @@ func Dialog(c *Context, open *bool, title string, body func(), p ...DialogProps)
 	}
 	panel := ui.DialogBase(c.Context, open, func(backdrop, panel ui.Element) {
 		backdrop.Background(t.C.Backdrop)
-		if !props.CloseOnBackdrop && backdrop.Clicked() {
-			// The base closed it on this press; keep it open.
-			*open = true
-		}
 		panel.Width(width).Padding(24).Gap(12).Radius(t.R.XLarge).
 			Background(t.C.NeutralBackground1).Label(title)
 		t.Shadow(panel, 64)
