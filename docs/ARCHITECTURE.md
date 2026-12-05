@@ -98,7 +98,7 @@ tree, because a sidebar is one, and because the reference's model is one.
 ### Tables and trees
 
 ```go
-type TableColumn struct{ Title, Key string; Width float32; Sortable bool }
+type TableColumn struct{ Header string; Width float32 }
 type TableModel struct {
 	Columns []TableColumn
 	Rows    [][]string
