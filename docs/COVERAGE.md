@@ -1,7 +1,10 @@
 # Components
 
 The Fluent 2 (v9) component set, as MyGo builders, plus the Fluent v8
-components that have no v9 counterpart. Every builder takes `*fui.Context`
+components that have no v9 counterpart. The library now also ports the
+full [PySide6-FluentUI-QML](https://github.com/zhuzichu520/PySide6-FluentUI-QML)
+component set, whose 95 public types are mapped in
+[REFERENCE.md](REFERENCE.md). Every builder takes `*fui.Context`
 first and returns a `ui.Element`.
 
 ## Fluent 2

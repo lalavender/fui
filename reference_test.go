@@ -57,3 +57,16 @@ func TestReferenceSymbolsExist(t *testing.T) {
 		}
 	}
 }
+
+// TestReferencePortIsComplete is the acceptance predicate: no reference
+// component is left planned.
+func TestReferencePortIsComplete(t *testing.T) {
+	for _, row := range ReferenceComponents {
+		if row.Status == ReferencePlanned {
+			t.Errorf("%s (%s) is still planned", row.Reference, row.Go)
+		}
+		if row.Status == ReferenceEquivalent && row.Note == "" {
+			t.Errorf("%s is equivalent to %s with no note", row.Reference, row.Go)
+		}
+	}
+}

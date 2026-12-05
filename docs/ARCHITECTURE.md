@@ -114,9 +114,9 @@ type TreeModelNode struct {
 }
 ```
 
-A table view owns selection and sort state, not the model. The model is
-the data, the view is the state. Sorting mutates a view-local row order,
-so two views can sort the same model differently.
+A table view owns selection, filtering and sort state. Sorting writes the
+model in place through `TableModel.SortBy`, so two views that share one
+model sort it together; give each its own model when they must differ.
 
 ### Charts
 
