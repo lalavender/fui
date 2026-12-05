@@ -31,26 +31,23 @@ func Field(c *Context, label string, control func() ui.Element, p ...FieldProps)
 	if len(p) > 0 {
 		props = p[0]
 	}
-	t := c.Theme
+	name := label
+	if props.Required {
+		name += " *"
+	}
 	col := ui.Column(c.Context).Gap(4)
 	col.Children(func() {
-		var labelEl ui.Element
-		ui.Row(c.Context).Gap(2).Children(func() {
-			labelEl = Label(c, label)
-			if props.Required {
-				req := ui.Text(c.Context, "*").FontSize(t.T.Body1.Size)
-				req.TextColor(t.C.DangerForeground)
-			}
-		})
-		ctrl := control()
-		if ctrl.ID() != 0 && labelEl.ID() != 0 {
-			ctrl.LabelledBy(labelEl)
+		f := ui.Field(c.Context, name, func() { _ = control() })
+		f.Gap(4)
+		if props.Hint != "" && props.Message == "" {
+			f.Description(props.Hint)
 		}
 		if props.Message != "" {
-			messageRow(c, props.Level, props.Message)
-		} else if props.Hint != "" {
-			hint := t.T.Caption1.Apply(ui.Text(c.Context, props.Hint))
-			hint.TextColor(t.C.NeutralForeground3)
+			if props.Level == MessageError {
+				f.Error(props.Message)
+			} else {
+				messageRow(c, props.Level, props.Message)
+			}
 		}
 	})
 	return col
