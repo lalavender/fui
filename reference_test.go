@@ -42,3 +42,18 @@ func TestReferenceTableCoversEveryType(t *testing.T) {
 		}
 	}
 }
+
+// TestReferenceSymbolsExist checks every row marked implemented names a
+// symbol the registry holds, so the acceptance table cannot drift from
+// the code.
+func TestReferenceSymbolsExist(t *testing.T) {
+	for _, row := range ReferenceComponents {
+		if row.Status != ReferenceImplemented {
+			continue
+		}
+		v, ok := ComponentRegistry[row.Go]
+		if !ok || v == nil {
+			t.Errorf("%s maps to %s, which is not registered", row.Reference, row.Go)
+		}
+	}
+}
