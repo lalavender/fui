@@ -125,10 +125,9 @@ type LinkProps struct {
 	External bool
 }
 
-// Hyperlink creates a link labelled label that opens url in the browser, or
-// with Enter while it has the keyboard focus. It is Fluent 2's Link renamed
-// because package fui already names an icon Link in icons.go.
-func Hyperlink(c *Context, label, url string, p ...LinkProps) ui.Element {
+// Link creates a link labelled label that opens url in the browser, or with
+// Enter while it has the keyboard focus.
+func Link(c *Context, label, url string, p ...LinkProps) ui.Element {
 	props := LinkProps{}
 	if len(p) > 0 {
 		props = p[0]

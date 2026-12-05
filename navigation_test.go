@@ -97,10 +97,10 @@ func TestNavChoose(t *testing.T) {
 	}
 }
 
-func TestHyperlinkOpens(t *testing.T) {
+func TestLinkOpens(t *testing.T) {
 	tt := ui.NewTester(func(c *ui.Context) {
 		fc := New(c, Light())
-		Hyperlink(fc, "Privacy policy", "https://example.com/privacy", LinkProps{External: true})
+		Link(fc, "Privacy policy", "https://example.com/privacy", LinkProps{External: true})
 	}, 320, 60)
 	if err := tt.Click("Privacy policy"); err != nil {
 		t.Fatal(err)

@@ -49,7 +49,7 @@ var (
 	Grid         = strokeIcon(`<rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>`)
 	List         = strokeIcon(`<path d="M7 5.5h10M7 10h10M7 14.5h10"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/>`)
 	Menu         = strokeIcon(`<path d="M3 5.5h14M3 10h14M3 14.5h14"/>`)
-	Link         = strokeIcon(`<path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-1.3 1.3"/><path d="M11.5 8.5a3 3 0 0 0-4.2 0l-2.3 2.3a3 3 0 0 0 4.2 4.2l1.3-1.3"/>`)
+	LinkIcon     = strokeIcon(`<path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-1.3 1.3"/><path d="M11.5 8.5a3 3 0 0 0-4.2 0l-2.3 2.3a3 3 0 0 0 4.2 4.2l1.3-1.3"/>`)
 	Open         = strokeIcon(`<path d="M11 3.5h5.5V9M16 4l-6.5 6.5"/><path d="M14 12v4.5H3.5V6H8"/>`)
 	Save         = strokeIcon(`<path d="M3.5 3.5h10l3 3v10h-13z"/><path d="M6.5 3.5v4h6v-4M6.5 16.5v-5h7v5"/>`)
 )
