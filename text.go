@@ -42,6 +42,12 @@ func LargeTitle(c *Context, s string) ui.Element { return step(c, c.Theme.T.Larg
 // Display shows the largest heading of the ramp.
 func Display(c *Context, s string) ui.Element { return step(c, c.Theme.T.Display, s) }
 
+// Icon draws s in the color of the text around it, 16 DIPs big unless
+// sized with FontSize or Size.
+func Icon(c *Context, s *ui.SVG) ui.Element {
+	return ui.Icon(c.Context, s).FontSize(16)
+}
+
 // Label names a control, as the caption above a field.
 func Label(c *Context, s string) ui.Element {
 	e := step(c, c.Theme.T.Body1Strong, s)
