@@ -70,7 +70,9 @@ const (
 	DisplayCompact
 )
 
-// WindowProps describe a Fluent window's chrome and size.
+// WindowProps describe a Fluent window's chrome and size. The zero value
+// is a light 960x640 window with its own minimize, maximize and close
+// buttons.
 type WindowProps struct {
 	Title      string
 	Width      float32
@@ -83,6 +85,18 @@ type WindowProps struct {
 	AutoCenter bool
 	Loading    bool
 	Background ui.Color
+	// HideMinimize, HideMaximize and HideClose leave the matching button
+	// off the app bar, as a dialog does.
+	HideMinimize bool
+	HideMaximize bool
+	HideClose    bool
+	// HideDark leaves the light and dark toggle off the app bar.
+	HideDark bool
+	// ShowStayOnTop adds the pin that keeps the window above the others.
+	ShowStayOnTop bool
+	// ContentPadding is the room around the content under the app bar, 0
+	// for none.
+	ContentPadding float32
 }
 
 // PageProps describe a page's heading and actions.
