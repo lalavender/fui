@@ -129,8 +129,8 @@ func RadioGroup[T comparable](c *Context, selected *T, options []RadioOption[T],
 	return group
 }
 
-// radioOption builds one radio button of a group.
-func radioOption[T comparable](c *Context, t *Theme, selected *T, o RadioOption[T], disabled bool) {
+// radioOption builds one radio button of a group, or a group of one.
+func radioOption[T comparable](c *Context, t *Theme, selected *T, o RadioOption[T], disabled bool) ui.Element {
 	row := ui.RadioBase(c.Context, selected, o.Value)
 	row.Gap(8).Disabled(disabled).DimDisabled(false).FocusRing(false)
 	on := *selected == o.Value
@@ -162,6 +162,7 @@ func radioOption[T comparable](c *Context, t *Theme, selected *T, o RadioOption[
 			}
 		})
 	})
+	return row
 }
 
 // radioColors returns the face, border, dot and text of a radio button.
