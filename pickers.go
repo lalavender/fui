@@ -281,6 +281,9 @@ func timePickerLayout(c *Context) string {
 type ColorPickerProps struct {
 	Label  string
 	Colors []ui.Color
+	// Hue adds the toolkit's saturation and brightness square and hue strip
+	// above the swatches, for choosing any color rather than only a swatch.
+	Hue bool
 }
 
 // ColorPicker creates a Fluent swatch button showing color, whose popover
@@ -312,6 +315,9 @@ func ColorPicker(c *Context, color *ui.Color, p ...ColorPickerProps) ui.Element 
 		panel.Margin(6, 0, 0, 0).Padding(8).Gap(8).Radius(t.R.Large).
 			Background(t.C.NeutralBackground1).Border(1, t.C.NeutralStroke2)
 		t.Shadow(panel, 16)
+		if props.Hue && color != nil {
+			ui.ColorPicker(c.Context, color)
+		}
 		swatches := props.Colors
 		if len(swatches) == 0 {
 			swatches = defaultSwatches(t)
