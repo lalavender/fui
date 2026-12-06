@@ -11,7 +11,14 @@ returns a `ui.Element` the caller can lay out and style further.
 
 The package depends on the released MyGo toolkit (`go.mod`). To work on
 both at once, add a `go.work` with `go work use . ../mygo`; it is
-git-ignored.
+git-ignored. Commit released versions only: `TestGoModUsesReleasedModules`
+fails on a filesystem `replace` or a pinned commit.
+
+To ask whether a MyGo API is released, run
+`go list -m -versions github.com/egoist/mygo`, or
+`git ls-remote --tags origin` read with `--sort=v:refname`. Do not use
+`git tag | tail`; tags sort lexically, so the tail is `v0.9.2` while
+`v0.10.0` and `v0.11.1` sort above it and stay unseen.
 
 ## Theme
 
