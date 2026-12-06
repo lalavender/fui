@@ -112,4 +112,10 @@ var ComponentRegistry = map[string]any{
 	"HoverCard":            HoverCard,
 	"WeeklyDayPicker":      WeeklyDayPicker,
 	"ShimmeredDetailsList": ShimmeredDetailsList,
+	"DataGrid":             DataGrid,
+	"ColorArea":            ColorArea,
+	"ColorSlider":          ColorSlider,
+	"AlphaSlider":          AlphaSlider,
+	"NavDrawer":            NavDrawer,
+	"ListItem":             ListItem,
 }

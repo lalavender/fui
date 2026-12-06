@@ -35,12 +35,12 @@ var OfficialComponents = []OfficialComponent{
 	{Name: "AvatarGroup", Done: true, Go: "AvatarGroup", Source: OfficialV9},
 	{Name: "RatingDisplay", Done: true, Go: "RatingDisplay", Source: OfficialV9},
 	{Name: "InteractionTag", Done: true, Go: "InteractionTag", Source: OfficialV9},
-	{Name: "DataGrid", Go: "DataGrid", Source: OfficialV9},
-	{Name: "ColorArea", Go: "ColorArea", Source: OfficialV9},
-	{Name: "ColorSlider", Go: "ColorSlider", Source: OfficialV9},
-	{Name: "AlphaSlider", Go: "AlphaSlider", Source: OfficialV9},
-	{Name: "NavDrawer", Go: "NavDrawer", Source: OfficialV9},
-	{Name: "ListItem", Go: "ListItem", Source: OfficialV9},
+	{Name: "DataGrid", Done: true, Go: "DataGrid", Source: OfficialV9},
+	{Name: "ColorArea", Done: true, Go: "ColorArea", Source: OfficialV9},
+	{Name: "ColorSlider", Done: true, Go: "ColorSlider", Source: OfficialV9},
+	{Name: "AlphaSlider", Done: true, Go: "AlphaSlider", Source: OfficialV9},
+	{Name: "NavDrawer", Done: true, Go: "NavDrawer", Source: OfficialV9},
+	{Name: "ListItem", Done: true, Go: "ListItem", Source: OfficialV9},
 
 	// Fluent UI React v8 components with no Fluent 2 counterpart here.
 	{Name: "ActivityItem", Done: true, Go: "ActivityItem", Source: OfficialV8},
