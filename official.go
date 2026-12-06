@@ -64,12 +64,12 @@ var OfficialComponents = []OfficialComponent{
 	{Name: "AnchorButton", Done: true, Go: "AnchorButton", Source: OfficialWeb},
 
 	// WinUI and the Windows controls.
-	{Name: "PipsPager", Go: "PipsPager", Source: OfficialWinUI},
-	{Name: "AnimatedIcon", Go: "AnimatedIcon", Source: OfficialWinUI},
-	{Name: "SelectorBar", Go: "SelectorBar", Source: OfficialWinUI},
-	{Name: "RepeatButton", Go: "RepeatButton", Source: OfficialWinUI},
-	{Name: "ToggleSplitButton", Go: "ToggleSplitButton", Source: OfficialWinUI},
-	{Name: "GridView", Go: "GridView", Source: OfficialWinUI},
-	{Name: "SwipeControl", Go: "SwipeControl", Source: OfficialWinUI},
-	{Name: "AnimatedVisualPlayer", Go: "AnimatedVisualPlayer", Source: OfficialWinUI},
+	{Name: "PipsPager", Done: true, Go: "PipsPager", Source: OfficialWinUI},
+	{Name: "AnimatedIcon", Done: true, Go: "AnimatedIcon", Source: OfficialWinUI},
+	{Name: "SelectorBar", Done: true, Go: "SelectorBar", Source: OfficialWinUI},
+	{Name: "RepeatButton", Done: true, Go: "RepeatButton", Source: OfficialWinUI},
+	{Name: "ToggleSplitButton", Done: true, Go: "ToggleSplitButton", Source: OfficialWinUI},
+	{Name: "GridView", Done: true, Go: "GridView", Source: OfficialWinUI},
+	{Name: "SwipeControl", Done: true, Go: "SwipeControl", Source: OfficialWinUI},
+	{Name: "AnimatedVisualPlayer", Done: true, Go: "AnimatedVisualPlayer", Source: OfficialWinUI},
 }

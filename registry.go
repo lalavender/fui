@@ -118,4 +118,12 @@ var ComponentRegistry = map[string]any{
 	"AlphaSlider":          AlphaSlider,
 	"NavDrawer":            NavDrawer,
 	"ListItem":             ListItem,
+	"PipsPager":            PipsPager,
+	"AnimatedIcon":         AnimatedIcon,
+	"SelectorBar":          SelectorBar,
+	"RepeatButton":         RepeatButton,
+	"ToggleSplitButton":    ToggleSplitButton,
+	"GridView":             GridView,
+	"SwipeControl":         SwipeControl,
+	"AnimatedVisualPlayer": AnimatedVisualPlayer{},
 }
