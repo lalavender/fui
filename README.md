@@ -6,9 +6,11 @@ PySide6-FluentUI-QML set, Microsoft's Fluent UI React v9 catalog, the v8
 components that have no v9 counterpart, Fluent UI Web Components and the
 WinUI controls named in [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
 Every component is drawn by MyGo on the GPU, with no webview, no
-JavaScript and no dependencies beyond MyGo itself.
+JavaScript and no dependencies beyond MyGo itself. A port of the WinUI 3
+Gallery in `examples/winui-gallery` puts the whole set beside Microsoft's
+own catalog for comparison.
 
-181 exported builders, 197 behavior tests. The registered component set is
+181 exported builders, 229 behavior tests. The registered component set is
 in [docs/REFERENCE.md](docs/REFERENCE.md), the layering in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -127,6 +129,35 @@ official catalogs shows its name on its category page, through
 
 ![Shell page, dark theme](docs/screenshots/dark-shell.png)
 
+## WinUI 3 Gallery in Go
+
+`examples/winui-gallery` mirrors Microsoft's WinUI 3 Gallery: the same 127
+pages in 19 groups, a status for each, and a working demo where the port
+has the control. It is the side by side comparison for coverage, look and
+performance.
+
+    go run ./examples/winui-gallery
+
+| Status | Pages |
+| --- | --- |
+| Supported | 44 |
+| Equivalent | 51 |
+| Guidance | 22 |
+| Not available | 10 |
+
+Measured on this machine at 1240 by 840, with the full navigation rebuilt
+every frame: mean page render 3.0 ms, all 127 pages in 382 ms, binary 17 MB,
+resident memory 116 MB. The WinUI figures are not claimed, because WinUI 3
+Gallery runs only on Windows. The harness is reproducible with
+`FUI_PERF=1 go test ./examples/winui-gallery -run TestRenderTimings -v`.
+
+![WinUI 3 Gallery overview](docs/screenshots/winui-overview.png)
+
+![The Button page](docs/screenshots/winui-button.png)
+
+The page table, mapping notes, performance method and the ten pages with
+no counterpart are in [docs/WINUI-GALLERY.md](docs/WINUI-GALLERY.md).
+
 ## Tests
 
     go test ./...
@@ -195,4 +226,5 @@ Notes on the limits and the deliberate choices behind them:
 | `window.go`, `appbar.go`, `navigationview.go`, `page.go`, `calendar_extra.go`, `router.go`, `shell_model.go` | The window shell and its pages |
 | `platform_extra.go`, `registry.go`, `reference.go`, `official.go` | Launchers, hotkeys, and the type tables |
 | `examples/gallery`, `examples/window` | The demos and their tests |
+| `examples/winui-gallery`, `cmd/winui-catalog` | The WinUI 3 Gallery port and its page generator |
 | `docs/` | Architecture, patterns, coverage, inventory, gaps |

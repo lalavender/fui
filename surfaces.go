@@ -347,8 +347,8 @@ func Expander(c *Context, title string, open *bool, body func(), p ...ExpanderPr
 					styledText(c, t.T.Caption1, props.Hint, t.C.NeutralForeground3).SingleLine()
 				}
 			})
-			// Pointing down while open, up while closed.
-			ui.Icon(c.Context, ChevronDown).FontSize(16).Rotate(180 * (1 - parts.Progress()))
+			// Pointing down while closed, up while open, as Fluent does.
+			ui.Icon(c.Context, ChevronDown).FontSize(16).Rotate(180 * parts.Progress())
 		})
 		parts.Panel(func() {
 			inner := ui.Column(c.Context).Gap(8)

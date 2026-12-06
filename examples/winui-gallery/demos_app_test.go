@@ -18,7 +18,7 @@ func openAppPage(t *testing.T, page string) *ui.Tester {
 // TestAssignedDemosRegistered checks that every page this file owns has a
 // demo, that a supported or equivalent page with no example explains
 // itself, and that no page claims support without an example.
-func TestAssignedDemosRegistered(t *testing.T) {
+func TestAppDemosRegistered(t *testing.T) {
 	for _, id := range appDemoPages {
 		if _, ok := pageByID[id]; !ok {
 			t.Fatalf("%s is not a page of the catalog", id)
@@ -41,7 +41,7 @@ func TestAssignedDemosRegistered(t *testing.T) {
 
 // TestAssignedPagesRender draws every page this file owns through the app
 // and checks its name and its status badge reach the frame.
-func TestAssignedPagesRender(t *testing.T) {
+func TestAppPagesRender(t *testing.T) {
 	for _, id := range appDemoPages {
 		p := pageByID[id]
 		tt := openAppPage(t, id)
@@ -59,7 +59,7 @@ func TestAssignedPagesRender(t *testing.T) {
 
 // TestDemoInteractions works the pages that open something or choose
 // something: a dialog, a tab, a menu, a popup, a trail and a selector.
-func TestDemoInteractions(t *testing.T) {
+func TestAppDemoInteractions(t *testing.T) {
 	const tick = 10 * time.Millisecond
 
 	t.Run("a content dialog opens and closes", func(t *testing.T) {

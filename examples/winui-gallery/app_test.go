@@ -42,3 +42,35 @@ func TestSearchFiltersNavigation(t *testing.T) {
 		t.Fatal("an unrelated page survived the filter")
 	}
 }
+
+// TestCatalogCoverage checks the acceptance table of the port: every page
+// of the WinUI 3 Gallery catalog has a demo entry with a status, every
+// supported page has a builder, and every guidance or unavailable page
+// says why.
+func TestCatalogCoverage(t *testing.T) {
+	if len(pages) != 127 {
+		t.Fatalf("catalog has %d pages, want 127", len(pages))
+	}
+	groups := map[string]bool{}
+	counts := map[Status]int{}
+	for _, p := range pages {
+		groups[p.Group] = true
+		demo, ok := demos[p.ID]
+		if !ok {
+			t.Errorf("%s (%s) has no demo entry", p.Name, p.ID)
+			continue
+		}
+		counts[demo.Status]++
+		if demo.Status == Supported && demo.Build == nil {
+			t.Errorf("%s is supported but has no builder", p.ID)
+		}
+		if (demo.Status == Guidance || demo.Status == Unavailable) && demo.Note == "" {
+			t.Errorf("%s is %s without a note", p.ID, demo.Status)
+		}
+	}
+	if len(groups) != 19 {
+		t.Fatalf("catalog has %d groups, want 19", len(groups))
+	}
+	t.Logf("supported=%d equivalent=%d guidance=%d unavailable=%d",
+		counts[Supported], counts[Equivalent], counts[Guidance], counts[Unavailable])
+}

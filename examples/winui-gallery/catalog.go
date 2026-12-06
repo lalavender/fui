@@ -5,7 +5,7 @@ package main
 // Page is one sample page of the WinUI 3 Gallery, as its catalog lists it.
 type Page struct {
 	ID, Name, Group, Description, Docs string
-	Samples []string
+	Samples                            []string
 }
 
 var pages = []Page{
