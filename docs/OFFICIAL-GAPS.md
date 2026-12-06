@@ -1,8 +1,8 @@
 # Missing from the official Fluent UI catalogs
 
-The library was built to the PySide6-FluentUI-QML component set
-([REFERENCE.md](REFERENCE.md)). This page compares it with Microsoft's own
-Fluent UI catalogs, which are larger.
+This page compares the component set listed in
+[REFERENCE.md](REFERENCE.md) with Microsoft's own Fluent UI catalogs,
+which are larger.
 
 Sources, read on 2026-12-06:
 
@@ -148,13 +148,13 @@ Ranked for a Fluent 2 web library first, legacy parity second.
 3. v9 `List` and `Nav` APIs, which are real components in the current
    official library, not renames.
 4. `Overflow` for `Toolbar`, the one interaction the Fluent toolbar has
-   that this port does not.
+   that this library does not.
 5. Legacy v8 extras only if apps still moving off v8 need them:
    HoverCard, DocumentCard, PeoplePicker, ActivityItem, OverflowSet,
    ResizeGroup, Keytips.
 6. WinUI extras only for Windows-native parity: PipsPager, SelectorBar,
    AnimatedIcon, RepeatButton.
 
-The 95-type reference port in [REFERENCE.md](REFERENCE.md) is complete.
+The 95-type component set in [REFERENCE.md](REFERENCE.md) is complete.
 The gap above is the distance to Microsoft's own catalogs, which cover
 several frameworks over ten years.

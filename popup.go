@@ -12,8 +12,8 @@ type PopupProps struct {
 	Modal bool
 }
 
-// Popup creates the reference's Popup: a Fluent panel beside anchor while
-// *open is true, with 16 DIPs of padding, the theme's surface and shadow 16.
+// Popup creates a Fluent panel beside anchor while *open is true, with 16
+// DIPs of padding, the theme's surface and shadow 16.
 // A press outside it, Escape, and the backdrop Modal adds through
 // ui.Overlay set *open to false. It returns the panel, or the zero element
 // while closed. A dialog over the whole window is Dialog.

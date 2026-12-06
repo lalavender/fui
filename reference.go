@@ -1,7 +1,7 @@
 package fui
 
-// ReferenceStatus is how a component of the reference PySide6-FluentUI-QML
-// project maps onto this library.
+// ReferenceStatus is how a type in the component table maps onto this
+// library.
 type ReferenceStatus int
 
 const (
@@ -11,13 +11,13 @@ const (
 	ReferenceImplemented
 	// ReferenceEquivalent is provided by the toolkit itself.
 	ReferenceEquivalent
-	// ReferenceInternal is a building block the reference exports; its
-	// note names the Go primitive that replaced it.
+	// ReferenceInternal is a building block; its note names the Go
+	// primitive that replaced it.
 	ReferenceInternal
 )
 
-// ReferenceComponent maps one type the reference module registers in its
-// qmldir to the Go symbol that implements it.
+// ReferenceComponent maps one type name from docs/reference-types.txt to
+// the Go symbol that implements it.
 type ReferenceComponent struct {
 	Reference string
 	Go        string
@@ -25,7 +25,7 @@ type ReferenceComponent struct {
 	Note      string
 }
 
-// ReferenceComponents is the acceptance table for the port. Every type in
+// ReferenceComponents is the component table. Every type in
 // docs/reference-types.txt must appear here, and every row marked
 // implemented must name a symbol in the component registry.
 var ReferenceComponents = []ReferenceComponent{

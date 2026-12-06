@@ -63,9 +63,9 @@ func acrylicGrain(c *Context) {
 	speck := withAlpha(t.C.NeutralForeground1, 0.05)
 	e := ui.Box(c.Context).Absolute().Top(0).Right(0).Bottom(0).Left(0)
 	e.Draw(func(p *ui.Painter, r ui.Rect) {
-		// ponytail: a lattice of specks stands in for the reference's
-		// tiled noise.png, which needs a texture; swap it for a grain
-		// material when the toolkit has one.
+		// ponytail: a lattice of specks stands in for a tiled noise
+		// image, which needs a texture; swap it for a grain material when
+		// the toolkit has one.
 		const step = 6
 		dot := ui.Rect{W: 1, H: 1}
 		for y := r.Y + 1; y < r.Y+r.H; y += step {

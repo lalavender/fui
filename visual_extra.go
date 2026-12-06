@@ -37,7 +37,7 @@ func ScrollBar(c *Context, p ...ScrollBarProps) ui.Element {
 	return scrollBar(c, props, 6, c.Theme.C.NeutralStroke1)
 }
 
-// ScrollIndicator draws the reference's thin scroll indicator: a 3 DIP
+// ScrollIndicator draws the thin scroll indicator: a 3 DIP
 // NeutralForeground3 thumb over a transparent track, placed and sized by
 // the same props as ScrollBar.
 func ScrollIndicator(c *Context, p ...ScrollBarProps) ui.Element {

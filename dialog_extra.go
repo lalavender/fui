@@ -132,9 +132,8 @@ type FileResultLauncherProps struct {
 // WindowResultLauncher opens the system's file picker once while *open is
 // true, sets *open to false, and reports the chosen paths or the error
 // through onResult. The picker is native and modal to the app's focused
-// window; this is the Go shape of the reference's result launcher, whose
-// promise is a callback here. It renders nothing: a dialog over the whole
-// window is Dialog.
+// window; the result arrives as a callback, not a promise. It renders
+// nothing: a dialog over the whole window is Dialog.
 func WindowResultLauncher(c *Context, open *bool, kind FileDialogKind, onResult func(FileResult), p ...FileResultLauncherProps) ui.Element {
 	if open == nil || !*open {
 		return ui.Element{}

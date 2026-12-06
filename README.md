@@ -1,13 +1,13 @@
 # Fluent UI for MyGo
 
-The [PySide6-FluentUI-QML](https://github.com/zhuzichu520/PySide6-FluentUI-QML)
-component set as a Go package for
-[MyGo](https://github.com/egoist/mygo)'s native UI toolkit. Every component
-is drawn by MyGo on the GPU, with no webview, no JavaScript and no
-dependencies beyond MyGo itself.
+A Fluent 2 (v9) design system for
+[MyGo](https://github.com/egoist/mygo)'s native UI toolkit, plus the Fluent
+v8 components that have no v9 counterpart. Every component is drawn by
+MyGo on the GPU, with no webview, no JavaScript and no dependencies beyond
+MyGo itself.
 
-All 95 public types the reference `FluentUI` module registers have a Go
-counterpart. [docs/REFERENCE.md](docs/REFERENCE.md) is the mapping table
+The library is 146 exported builders over 95 component types.
+[docs/REFERENCE.md](docs/REFERENCE.md) lists every type and its Go symbol,
 and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) the layering.
 
 ![The gallery, light theme](docs/screenshots/light-overview.png)
@@ -74,11 +74,10 @@ type ramp, and the toolkit theme set on the context.
 
 ## Components
 
-146 exported builders. The reference's names drop the `Flu` prefix:
-`FluNavigationView` is `NavigationView`, `FluInfoBar` is `InfoBar`. Where
-the library already had a name, the reference name is a documented alias:
-`TextBox` for `Input`, `ComboBox` for `Combobox`, `SpinBox` for
-`SpinButton`, `MultilineTextBox` for `Textarea`.
+146 exported builders, grouped by family below. A few types carry a
+second name as a thin alias with a doc comment: `TextBox` for `Input`,
+`ComboBox` for `Combobox`, `SpinBox` for `SpinButton`,
+`MultilineTextBox` for `Textarea`.
 
 | Family | Components |
 | --- | --- |
@@ -96,8 +95,8 @@ the library already had a name, the reference name is a documented alias:
 | Shell | Window, AppBar, NavigationView, Page, ContentPage, ScrollablePage, Router, WindowDialog, WindowResultLauncher |
 | Utilities | EventBus, Event, Launcher, Hotkey, QRCode, Watermark, Captcha |
 
-The full signatures are in [docs/COVERAGE.md](docs/COVERAGE.md), the
-reference mapping in [docs/REFERENCE.md](docs/REFERENCE.md), and the gap to
+The full signatures are in [docs/COVERAGE.md](docs/COVERAGE.md), the type
+inventory in [docs/REFERENCE.md](docs/REFERENCE.md), and the distance to
 Microsoft's own Fluent UI catalogs in
 [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
 
@@ -121,26 +120,26 @@ nothing.
 
 156 tests run through `ui.NewTester`, which clicks, types and presses
 keys in a window that never opens, then asserts what the user sees. The
-acceptance table is checked by `TestReferencePortIsComplete`: no type of
-the reference module is left planned, every implemented row names a
-registered Go symbol, and [docs/REFERENCE.md](docs/REFERENCE.md) can be
-regenerated with `go run ./cmd/reference-doc`.
+component table is checked against the code as well: a type that is
+unmapped, or a mapped symbol that is not registered, fails the suite.
+[docs/REFERENCE.md](docs/REFERENCE.md) is regenerated with
+`go run ./cmd/reference-doc`.
 
-## Fidelity and limits
+## Limits and choices
 
-Honest notes on what differs from the reference project:
+Notes on the limits and the deliberate choices behind them:
 
-- **Icons.** The reference draws about 1,000 glyphs from the
-  FluentSystemIcons font. This port ships about 85 SVG icons, the set the
-  components use. An app adds its own with `ui.ParseSVG` and `fui.Icon`.
+- **Icons.** About 60 SVG icons, the set the components use, drawn by the
+  library rather than a 1,000-glyph icon font. An app adds its own with
+  `ui.ParseSVG` and `fui.Icon`.
 - **Acrylic.** MyGo cannot sample the desktop behind an in-window panel,
   so `Acrylic` tints the Fluent acrylic color over the content. The
   window-level material is `mygo.Vibrancy`.
 - **RangeSlider** draws with the toolkit's own slider, whose knobs are
   platform capsules. The filled track is brand colored, the knobs are
   not Fluent.
-- **Chart** supports line, bar and pie with Fluent styling, not the full
-  Chart.js option surface the reference passes through.
+- **Chart** supports line, bar and pie with Fluent styling, not a full
+  Chart.js-style option surface.
 - **QRCode** encodes byte mode, error correction M, versions 1 to 10, at
   most 213 bytes.
 - **WindowResultLauncher** uses the native file and folder pickers from
@@ -151,13 +150,12 @@ Honest notes on what differs from the reference project:
 - **NavigationView** scrolls its content, not a very long pane, and
   compact mode keeps expander children inline rather than in a flyout.
 - **Text inputs** bring the toolkit's own text menu, so `TextBoxMenu` is
-  documented as equivalent rather than a second component.
+  documented as an equivalent name rather than a second component.
 - **Pivot** exposes `Pivot` for a header plus content and `PivotItems`
   for the list form, since Go has no overloading.
 - **Tour** dims the window but does not cut a hole around the target.
-- `ColorPicker` with `Hue` reuses the toolkit's saturation, brightness,
-  hue and hex picker, so it offers those controls rather than a
-  hand-drawn copy of the reference's picker.
+- **ColorPicker** with `Hue` reuses the toolkit's saturation, brightness,
+  hue and hex picker rather than a hand-drawn one.
 
 ![Layout page](docs/screenshots/light-layout.png)
 
@@ -168,13 +166,13 @@ Honest notes on what differs from the reference project:
 | `theme.go`, `context.go` | Fluent tokens, light and dark palettes, `Context` |
 | `text.go`, `icons.go` | The type ramp and the icon set |
 | `button.go`, `input.go`, `fields_extra.go` | Buttons, fields, text field extras |
-| `choice.go`, `selection.go`, `pickers.go`, `aliases.go` | Choice, list boxes, pickers, reference aliases |
+| `choice.go`, `selection.go`, `pickers.go`, `aliases.go` | Choice, list boxes, pickers, alternate names |
 | `surfaces.go`, `layout_extra.go`, `visual_extra.go` | Surfaces, layout, paging, tabs |
 | `navigation.go`, `menu_extra.go`, `overlay.go`, `dialog_extra.go`, `popup.go` | Navigation, menus, dialogs, overlays |
 | `display.go`, `model.go`, `tableview.go`, `treeview.go` | People, data models and views |
 | `chart.go`, `qrcode.go`, `watermark.go`, `captcha.go` | Drawing and codes |
-| `feedback.go`, `info_extra.go`, `toast.go` | Bars, progress, toasts |
-| `window.go`, `appbar.go`, `navigationview.go`, `page.go`, `router.go` | The window shell |
-| `eventbus.go` (in `model.go`), `platform_extra.go` | Events, launchers, hotkeys |
+| `feedback.go`, `info_extra.go`, `toast.go` | Bars, progress, events, toasts |
+| `window.go`, `appbar.go`, `navigationview.go`, `page.go`, `calendar_extra.go`, `router.go`, `shell_model.go` | The window shell and its pages |
+| `platform_extra.go`, `registry.go`, `reference.go`, `official.go` | Launchers, hotkeys, and the type tables |
 | `examples/gallery`, `examples/window` | The demos and their tests |
-| `docs/` | Architecture, patterns, coverage, reference |
+| `docs/` | Architecture, patterns, coverage, inventory, gaps |

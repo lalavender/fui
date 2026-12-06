@@ -6,8 +6,8 @@ import (
 	"testing"
 )
 
-// TestReferenceTableCoversEveryType guards the acceptance table: every
-// type the reference FluentUI module registers has exactly one row.
+// TestReferenceTableCoversEveryType guards the component table: every
+// type listed in docs/reference-types.txt has exactly one row.
 func TestReferenceTableCoversEveryType(t *testing.T) {
 	data, err := os.ReadFile("docs/reference-types.txt")
 	if err != nil {
@@ -23,7 +23,7 @@ func TestReferenceTableCoversEveryType(t *testing.T) {
 	seen := map[string]bool{}
 	for _, row := range ReferenceComponents {
 		if !want[row.Reference] {
-			t.Errorf("%s is not a type of the reference module", row.Reference)
+			t.Errorf("%s is not listed in docs/reference-types.txt", row.Reference)
 		}
 		if seen[row.Reference] {
 			t.Errorf("%s is mapped twice", row.Reference)
@@ -44,8 +44,8 @@ func TestReferenceTableCoversEveryType(t *testing.T) {
 }
 
 // TestReferenceSymbolsExist checks every row marked implemented names a
-// symbol the registry holds, so the acceptance table cannot drift from
-// the code.
+// symbol the registry holds, so the component table cannot drift from the
+// code.
 func TestReferenceSymbolsExist(t *testing.T) {
 	for _, row := range ReferenceComponents {
 		if row.Status != ReferenceImplemented {
@@ -58,8 +58,8 @@ func TestReferenceSymbolsExist(t *testing.T) {
 	}
 }
 
-// TestReferencePortIsComplete is the acceptance predicate: no reference
-// component is left planned.
+// TestReferencePortIsComplete is the acceptance predicate: the component
+// table has no planned row left.
 func TestReferencePortIsComplete(t *testing.T) {
 	for _, row := range ReferenceComponents {
 		if row.Status == ReferencePlanned {

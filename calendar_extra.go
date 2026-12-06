@@ -15,7 +15,7 @@ type CalendarPickerProps struct {
 	To time.Time
 }
 
-// CalendarPicker creates the reference project's calendar picker: a 32 high
+// CalendarPicker creates the calendar picker: a 32 high
 // Fluent field-button showing date, or "Pick a date", with a Calendar icon,
 // whose popover shows a calendar; choosing a day sets date and closes it,
 // and Escape or a press outside closes it too. A day before From or after

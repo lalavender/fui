@@ -72,8 +72,8 @@ type StaggeredLayoutProps struct {
 //
 // MyGo lays a view out declaratively and does not measure its children
 // while building it, so the distribution is column-first rather than by
-// each item's measured height, as the QML reference packs them. Choose
-// Columns to match the room the layout gets.
+// each item's measured height. Choose Columns to match the room the layout
+// gets.
 func StaggeredLayout(c *Context, items []func(), p ...StaggeredLayoutProps) ui.Element {
 	t := c.Theme
 	props := StaggeredLayoutProps{}

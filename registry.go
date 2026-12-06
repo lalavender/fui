@@ -1,7 +1,7 @@
 package fui
 
-// ComponentRegistry maps the Go symbol of each implemented reference
-// component to that symbol, so the acceptance test checks it exists.
+// ComponentRegistry maps the Go symbol of each implemented component to
+// that symbol, so the coverage test checks it exists.
 // Types are registered as zero values, constructors as function values.
 var ComponentRegistry = map[string]any{
 	"Acrylic":              Acrylic,

@@ -56,16 +56,15 @@ func TextButton(c *Context, label string, p ...TextButtonProps) ui.Element {
 	return e
 }
 
-// FilledButton creates the reference's filled button, which is Button's
-// primary face.
+// FilledButton creates the filled button, which is Button's primary face.
 func FilledButton(c *Context, label string, p ...ButtonProps) ui.Element {
 	props := firstButtonProps(p)
 	props.Appearance = AppearancePrimary
 	return Button(c, label, props)
 }
 
-// DropDownButton creates the reference's button that opens a menu of
-// items, which is MenuButton with the menu's fixtures.
+// DropDownButton creates a button that opens a menu of items, which is
+// MenuButton with the menu's fixtures.
 func DropDownButton(c *Context, label string, items []MenuItem, p ...MenuButtonProps) ui.Element {
 	return MenuButton(c, label, items, p...)
 }

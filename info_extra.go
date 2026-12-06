@@ -247,9 +247,9 @@ type Event struct {
 	Payload any
 }
 
-// EventBus delivers named events between parts of an app, the Go
-// equivalent of the reference's FluEventBus. In a view it is app state,
-// not library state: make one with NewEventBus and hold it in the app.
+// EventBus delivers named events between parts of an app. In a view it is
+// app state, not library state: make one with NewEventBus and hold it in
+// the app.
 type EventBus struct {
 	mu     sync.RWMutex
 	subs   map[string]map[*eventSub]struct{}
