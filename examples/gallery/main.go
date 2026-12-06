@@ -136,7 +136,7 @@ func (a *app) sidebar(c *fui.Context) {
 		{Label: "Pickers", Icon: fui.Calendar},
 		{Label: "Navigation", Icon: fui.MenuIcon},
 		{Label: "Overlays", Icon: fui.Info},
-		{Label: "Display", Icon: fui.Person},
+		{Label: "Display", Icon: fui.PersonIcon},
 		{Label: "Data", Icon: fui.ListIcon},
 		{Label: "Feedback", Icon: fui.Warning},
 		{Label: "Surfaces", Icon: fui.Document},
@@ -426,7 +426,7 @@ func fieldsPage(c *fui.Context, a *app) {
 	section(c, "More field states", func() {
 		ui.Row(c.Context).Gap(12).Children(func() {
 			labeled(c, "With an icon after", func() {
-				fui.Input(c, &a.email, fui.InputProps{Placeholder: "Search people", After: fui.Person})
+				fui.Input(c, &a.email, fui.InputProps{Placeholder: "Search people", After: fui.PersonIcon})
 			}).Width(280)
 			labeled(c, "Read-only", func() {
 				fui.Input(c, &a.name, fui.InputProps{ReadOnly: true})
