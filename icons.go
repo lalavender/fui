@@ -16,7 +16,7 @@ var (
 	Search       = strokeIcon(`<circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/>`)
 	More         = strokeIcon(`<circle cx="4.5" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor" stroke="none"/>`)
 	Settings     = strokeIcon(`<path d="M3 6.5h8M15 6.5h2M3 13.5h2M9 13.5h8"/><circle cx="13" cy="6.5" r="2"/><circle cx="7" cy="13.5" r="2"/>`)
-	Person       = strokeIcon(`<circle cx="10" cy="6.5" r="3.2"/><path d="M4 16.5c0-3.6 2.8-5.5 6-5.5s6 1.9 6 5.5"/>`)
+	PersonIcon   = strokeIcon(`<circle cx="10" cy="6.5" r="3.2"/><path d="M4 16.5c0-3.6 2.8-5.5 6-5.5s6 1.9 6 5.5"/>`)
 	Mail         = strokeIcon(`<rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3.5 6 6.5 5 6.5-5"/>`)
 	Calendar     = strokeIcon(`<rect x="2.5" y="4.5" width="15" height="13" rx="1.5"/><path d="M2.5 8.5h15M6.5 2.5v4M13.5 2.5v4"/>`)
 	Clock        = strokeIcon(`<circle cx="10" cy="10" r="7"/><path d="M10 6.5V10l2.5 1.5"/>`)
