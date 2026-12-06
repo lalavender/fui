@@ -162,9 +162,6 @@ func (a *app) sidebar(c *fui.Context) {
 		{Label: "Media", Icon: fui.Play},
 		{Label: "Menus", Icon: fui.More},
 		{Label: "Shell", Icon: fui.Folder},
-		{Label: "Official v9", Icon: fui.Warning},
-		{Label: "Legacy v8", Icon: fui.Document},
-		{Label: "Windows & web", Icon: fui.Grid},
 		{Label: "Tokens", Icon: fui.Settings},
 	}
 	col := ui.Column(c.Context).Width(240).FillHeight().Padding(12, 8).
@@ -195,8 +192,10 @@ func (a *app) topBar(c *fui.Context) {
 }
 
 func (a *app) pageContent(c *fui.Context) {
-	page := pageViews[a.page]
-	page(c, a)
+	pageViews[a.page](c, a)
+	if names := officialByPage[pageTitles[a.page]]; len(names) > 0 {
+		officialBlock(c, a, pageTitles[a.page])
+	}
 }
 
 func section(c *fui.Context, title string, build func()) {
@@ -945,15 +944,13 @@ var illustration = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/sv
 var pageTitles = []string{
 	"Overview", "Button", "Fields", "Choice", "Selection", "Pickers",
 	"Navigation", "Overlays", "Display", "Data", "Feedback", "Surfaces",
-	"Layout", "Media", "Menus", "Shell", "Official v9", "Legacy v8",
-	"Windows & web", "Tokens",
+	"Layout", "Media", "Menus", "Shell", "Tokens",
 }
 
 var pageViews = []func(*fui.Context, *app){
 	overviewPage, buttonsPage, fieldsPage, choicePage, selectionPage, pickersPage,
 	navigationPage, overlaysPage, displayPage, dataPage, feedbackPage, surfacesPage,
-	layoutPage, mediaPage, menusPage, shellPage, officialV9Page, legacyPage,
-	windowsPage, tokensPage,
+	layoutPage, mediaPage, menusPage, shellPage, tokensPage,
 }
 
 func surfacesPage(c *fui.Context, a *app) {
@@ -1532,34 +1529,58 @@ func playerFrames() []*ui.Bitmap {
 	return frames
 }
 
-func officialPage(c *fui.Context, a *app, title, subtitle string, demos []officialDemo) {
-	t := c.Theme
-	fui.Title2(c, title)
-	fui.Body1(c, subtitle).TextColor(t.C.NeutralForeground2)
-	for i := 0; i < len(demos); i += 2 {
-		i := i
-		row := ui.Row(c.Context).Gap(16).AlignItems(ui.Start)
-		row.Children(func() {
-			for j := i; j < i+2 && j < len(demos); j++ {
-				demo := demos[j]
-				col := ui.Column(c.Context).Gap(6).Width(340)
-				col.Children(func() {
-					fui.Caption1(c, demo.Name).TextColor(t.C.NeutralForeground3)
-					demo.Build(c, a)
-				})
-			}
-		})
+// officialByPage says which category page shows each component of the
+// official catalogs, so the gallery stays organized by kind of control
+// rather than by the framework it came from.
+var officialByPage = map[string][]string{
+	"Button":     {"AnchorButton", "ButtonGrid", "RepeatButton", "ToggleSplitButton"},
+	"Fields":     {"Autofill"},
+	"Selection":  {"InteractionTag", "PeoplePicker"},
+	"Pickers":    {"ColorArea", "ColorSlider", "AlphaSlider", "WeeklyDayPicker"},
+	"Navigation": {"SelectorBar"},
+	"Overlays":   {"InfoButton", "HoverCard", "Keytips"},
+	"Display":    {"AvatarGroup", "RatingDisplay", "ActivityItem", "DocumentCard", "AnimatedIcon"},
+	"Data":       {"DataGrid", "ListItem", "MarqueeSelection", "GridView", "ShimmeredDetailsList", "SwipeControl"},
+	"Feedback":   {"Alert", "Announced"},
+	"Menus":      {"Overflow", "OverflowSet"},
+	"Layout":     {"ResizeGroup", "ResponsiveMode", "Sticky", "PipsPager"},
+	"Shell":      {"NavDrawer"},
+	"Media":      {"AnimatedVisualPlayer"},
+	"Tokens":     {"ThemeGenerator"},
+}
+
+var allOfficialDemos = func() map[string]officialDemo {
+	demos := map[string]officialDemo{}
+	for _, list := range [][]officialDemo{officialV9Demos, legacyDemos, windowsDemos} {
+		for _, demo := range list {
+			demos[demo.Name] = demo
+		}
 	}
+	return demos
+}()
+
+func officialBlock(c *fui.Context, a *app, page string) {
+	names := officialByPage[page]
+	section(c, "More components", func() {
+		for i := 0; i < len(names); i += 2 {
+			i := i
+			ui.Row(c.Context).Gap(16).AlignItems(ui.Start).Children(func() {
+				for j := i; j < i+2 && j < len(names); j++ {
+					showOfficial(c, a, names[j])
+				}
+			})
+		}
+	})
 }
 
-func officialV9Page(c *fui.Context, a *app) {
-	officialPage(c, a, "Official v9", "The Fluent UI React v9 components the gap report found missing or partial.", officialV9Demos)
-}
-
-func legacyPage(c *fui.Context, a *app) {
-	officialPage(c, a, "Legacy v8", "Fluent UI React v8 components with no Fluent 2 counterpart here.", legacyDemos)
-}
-
-func windowsPage(c *fui.Context, a *app) {
-	officialPage(c, a, "Windows & web", "Fluent UI Web Components and WinUI controls.", windowsDemos)
+func showOfficial(c *fui.Context, a *app, name string) {
+	demo, ok := allOfficialDemos[name]
+	if !ok {
+		panic("gallery: no demo for " + name)
+	}
+	col := ui.Column(c.Context).Gap(6).Width(340)
+	col.Children(func() {
+		fui.Caption1(c, name).TextColor(c.Theme.C.NeutralForeground3)
+		demo.Build(c, a)
+	})
 }

@@ -21,21 +21,22 @@ func TestSnapshots(t *testing.T) {
 		dark bool
 	}{
 		{"light-overview", 0, false},
+		{"light-buttons", 1, false},
 		{"light-choice", 3, false},
+		{"light-pickers", 5, false},
 		{"light-display", 8, false},
+		{"light-data", 9, false},
+		{"light-feedback", 10, false},
 		{"light-surfaces", 11, false},
 		{"light-layout", 12, false},
 		{"light-media", 13, false},
 		{"light-menus", 14, false},
 		{"light-shell", 15, false},
-		{"light-official", 16, false},
-		{"light-legacy", 17, false},
-		{"light-windows", 18, false},
-		{"light-tokens", 19, false},
+		{"light-tokens", 16, false},
 		{"dark-display", 8, true},
 		{"dark-media", 13, true},
 		{"dark-shell", 15, true},
-		{"dark-official", 16, true},
+		{"dark-data", 9, true},
 	}
 	for _, s := range shots {
 		a.page, a.dark = s.page, s.dark

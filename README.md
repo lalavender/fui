@@ -105,11 +105,14 @@ inventory in [docs/REFERENCE.md](docs/REFERENCE.md), and the coverage of
 Microsoft's own Fluent UI catalogs in
 [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
 
-![Official v9 additions](docs/screenshots/light-official.png)
+Components of the official catalogs live on their category pages, as the
+rest do. There is no page per source framework.
 
-![Legacy v8 additions](docs/screenshots/light-legacy.png)
+![Buttons, including the official additions](docs/screenshots/light-buttons.png)
 
-![Windows and web components](docs/screenshots/light-windows.png)
+![Data components](docs/screenshots/light-data.png)
+
+![Feedback components](docs/screenshots/light-feedback.png)
 
 ![Media page](docs/screenshots/light-media.png)
 
@@ -120,10 +123,10 @@ The gallery shows every family with its states, in both themes:
     go run ./examples/gallery
 
 It is also the integration test. `go test ./examples/gallery` renders all
-20 pages into frames and fails on a component that panics or draws
+17 pages into frames and fails on a component that panics or draws
 nothing. `TestOfficialCatalogIsVisible` checks every component of the
-official catalogs shows its name on the Official v9, Legacy v8 and
-Windows & web pages.
+official catalogs shows its name on its category page, through
+`officialByPage`.
 
 ![Shell page, dark theme](docs/screenshots/dark-shell.png)
 
