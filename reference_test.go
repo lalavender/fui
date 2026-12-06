@@ -43,6 +43,21 @@ func TestReferenceTableCoversEveryType(t *testing.T) {
 	}
 }
 
+// TestComponentTableMatchesDoc keeps docs/REFERENCE.md equal to what the
+// package renders, so the file never drifts from the code. Regenerate it
+// with:
+//
+//	go run ./cmd/reference-doc > docs/REFERENCE.md
+func TestComponentTableMatchesDoc(t *testing.T) {
+	data, err := os.ReadFile("docs/REFERENCE.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(data) != ComponentTable() {
+		t.Fatal("docs/REFERENCE.md is stale: run go run ./cmd/reference-doc > docs/REFERENCE.md")
+	}
+}
+
 // TestReferenceSymbolsExist checks every row marked implemented names a
 // symbol the registry holds, so the component table cannot drift from the
 // code.
