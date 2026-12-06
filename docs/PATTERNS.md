@@ -9,8 +9,9 @@ returns a `ui.Element` the caller can lay out and style further.
     go build ./...
     go test .            # renders views in memory, no window
 
-The package needs the local MyGo checkout, through the `replace` line in
-`go.mod`.
+The package depends on the released MyGo toolkit (`go.mod`). To work on
+both at once, add a `go.work` with `go work use . ../mygo`; it is
+git-ignored.
 
 ## Theme
 

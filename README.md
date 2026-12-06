@@ -16,17 +16,14 @@ in [docs/REFERENCE.md](docs/REFERENCE.md), the layering in
 
 ## Setup
 
-Fluent UI builds on the MyGo checkout beside it, through the `replace`
-line in `go.mod`:
+    go get github.com/egoist/mygo@v0.11.1
 
-```
-require github.com/egoist/mygo v0.0.0
+The toolkit is a normal module dependency, so `go build` and `go test`
+work in a fresh clone with no checkout beside it. Go 1.27.3 or newer.
 
-replace github.com/egoist/mygo => ../mygo
-```
-
-Put a MyGo checkout at `../mygo`, or point the replace at yours. Go
-1.27.3 or newer.
+Working on MyGo and Fluent UI together? Add a `go.work` beside the two
+checkouts (`go work use . ../mygo`) and the local source wins; `go.work`
+is git-ignored here.
 
 ## Use it
 
