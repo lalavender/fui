@@ -55,7 +55,7 @@ func activityAvatar(c *Context, p ActivityItemProps) ui.Element {
 	}
 	icon := p.Icon
 	if icon == nil {
-		icon = Person
+		icon = PersonIcon
 	}
 	face := ui.Box(c.Context).Size(32, 32).Shrink(0).Radius(t.R.Circular).
 		Background(t.C.NeutralBackground3).AlignItems(ui.Center).Justify(ui.Center)

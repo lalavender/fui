@@ -75,3 +75,37 @@ func TestToastStackDismisses(t *testing.T) {
 }
 
 var _ = fui.Light
+
+// TestOfficialCatalogIsVisible renders the three official-catalog pages and
+// checks every component of the gap report shows its name, which is the
+// acceptance criterion for the official port.
+func TestOfficialCatalogIsVisible(t *testing.T) {
+	pages := []struct {
+		title string
+		demos []officialDemo
+	}{
+		{"Official v9", officialV9Demos},
+		{"Legacy v8", legacyDemos},
+		{"Windows & web", windowsDemos},
+	}
+	a := newApp()
+	for _, page := range pages {
+		index := -1
+		for i, title := range pageTitles {
+			if title == page.title {
+				index = i
+			}
+		}
+		if index < 0 {
+			t.Fatalf("%q is not a gallery page", page.title)
+		}
+		a.page = index
+		tt := ui.NewTester(a.view, 1180, 2600)
+		tt.Advance(100 * time.Millisecond)
+		for _, demo := range page.demos {
+			if !tt.HasText(demo.Name) {
+				t.Errorf("%s: %q is not shown", page.title, demo.Name)
+			}
+		}
+	}
+}

@@ -147,7 +147,7 @@ func TestInteractionTagRunsItsActions(t *testing.T) {
 		fc := New(c, Light())
 		ui.Row(fc.Context).Padding(20).Children(func() {
 			InteractionTag(fc, "Design", InteractionTagProps{
-				Icon:          Person,
+				Icon:          PersonIcon,
 				OnClick:       func() { clicks++ },
 				SecondaryIcon: More,
 				OnSecondary:   func() { secondary++ },

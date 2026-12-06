@@ -1,13 +1,15 @@
 # Fluent UI for MyGo
 
-A Fluent 2 (v9) design system for
-[MyGo](https://github.com/egoist/mygo)'s native UI toolkit, plus the Fluent
-v8 components that have no v9 counterpart. Every component is drawn by
-MyGo on the GPU, with no webview, no JavaScript and no dependencies beyond
-MyGo itself.
+A Fluent 2 design system for
+[MyGo](https://github.com/egoist/mygo)'s native UI toolkit. It covers the
+PySide6-FluentUI-QML set, Microsoft's Fluent UI React v9 catalog, the v8
+components that have no v9 counterpart, Fluent UI Web Components and the
+WinUI controls named in [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
+Every component is drawn by MyGo on the GPU, with no webview, no
+JavaScript and no dependencies beyond MyGo itself.
 
-The exported builders and the registered component set are in
-[docs/REFERENCE.md](docs/REFERENCE.md), the layering in
+181 exported builders, 197 behavior tests. The registered component set is
+in [docs/REFERENCE.md](docs/REFERENCE.md), the layering in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ![The gallery, light theme](docs/screenshots/light-overview.png)
@@ -94,11 +96,20 @@ second name as a thin alias with a doc comment: `TextBox` for `Input`,
 | Layout | SplitLayout, StaggeredLayout, Carousel, FlipView, Timeline, Tour, ScrollBar, ScrollIndicator |
 | Shell | Window, AppBar, NavigationView, Page, ContentPage, ScrollablePage, Router, WindowDialog, WindowResultLauncher |
 | Utilities | EventBus, Event, Launcher, Hotkey, QRCode, Watermark, Captcha |
+| Official v9 | Alert, InfoButton, Overflow, AvatarGroup, RatingDisplay, InteractionTag, DataGrid, ColorArea, ColorSlider, AlphaSlider, NavDrawer, ListItem |
+| Legacy v8 | ActivityItem, Announced, Autofill, ButtonGrid, DocumentCard, PeoplePicker, HoverCard, Keytips, MarqueeSelection, OverflowSet, ResizeGroup, ResponsiveMode, Sticky, ThemeGenerator, WeeklyDayPicker, ShimmeredDetailsList |
+| Windows & web | AnchorButton, PipsPager, AnimatedIcon, SelectorBar, RepeatButton, ToggleSplitButton, GridView, SwipeControl, AnimatedVisualPlayer |
 
 The full signatures are in [docs/COVERAGE.md](docs/COVERAGE.md), the type
-inventory in [docs/REFERENCE.md](docs/REFERENCE.md), and the distance to
+inventory in [docs/REFERENCE.md](docs/REFERENCE.md), and the coverage of
 Microsoft's own Fluent UI catalogs in
 [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
+
+![Official v9 additions](docs/screenshots/light-official.png)
+
+![Legacy v8 additions](docs/screenshots/light-legacy.png)
+
+![Windows and web components](docs/screenshots/light-windows.png)
 
 ![Media page](docs/screenshots/light-media.png)
 
@@ -109,8 +120,10 @@ The gallery shows every family with its states, in both themes:
     go run ./examples/gallery
 
 It is also the integration test. `go test ./examples/gallery` renders all
-17 pages into frames and fails on a component that panics or draws
-nothing.
+20 pages into frames and fails on a component that panics or draws
+nothing. `TestOfficialCatalogIsVisible` checks every component of the
+official catalogs shows its name on the Official v9, Legacy v8 and
+Windows & web pages.
 
 ![Shell page, dark theme](docs/screenshots/dark-shell.png)
 
@@ -120,8 +133,9 @@ nothing.
 
 The suite runs through `ui.NewTester`, which clicks, types and presses
 keys in a window that never opens, then asserts what the user sees. The
-component table is checked against the code as well: a type that is
-unmapped, or a mapped symbol that is not registered, fails the suite.
+reference table and the official catalog table are checked against the
+code as well: a type that is unmapped, a mapped symbol that is not
+registered, or an official component still unbuilt fails the suite.
 [docs/REFERENCE.md](docs/REFERENCE.md) is regenerated with
 `go run ./cmd/reference-doc`.
 
@@ -132,6 +146,12 @@ Notes on the limits and the deliberate choices behind them:
 - **Icons.** About 60 SVG icons, the set the components use, drawn by the
   library rather than a 1,000-glyph icon font. An app adds its own with
   `ui.ParseSVG` and `fui.Icon`.
+- **Official catalog parts.** The official port keeps a few smaller
+  contracts. `AnimatedVisualPlayer` plays supplied frames and does not
+  parse Lottie, `PeoplePicker` searches the slice it is given, `Keytips`
+  anchors badges rather than routing keys globally, and `DataGrid` is the
+  table view under the v9 name. The full list is in
+  [docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md#reduced-implementations).
 - **Acrylic.** MyGo cannot sample the desktop behind an in-window panel,
   so `Acrylic` tints the Fluent acrylic color over the content. The
   window-level material is `mygo.Vibrancy`.

@@ -28,10 +28,14 @@ func TestSnapshots(t *testing.T) {
 		{"light-media", 13, false},
 		{"light-menus", 14, false},
 		{"light-shell", 15, false},
-		{"light-tokens", 16, false},
+		{"light-official", 16, false},
+		{"light-legacy", 17, false},
+		{"light-windows", 18, false},
+		{"light-tokens", 19, false},
 		{"dark-display", 8, true},
 		{"dark-media", 13, true},
 		{"dark-shell", 15, true},
+		{"dark-official", 16, true},
 	}
 	for _, s := range shots {
 		a.page, a.dark = s.page, s.dark

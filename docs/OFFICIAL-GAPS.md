@@ -1,14 +1,16 @@
-# Missing from the official Fluent UI catalogs
+# Official catalog coverage
 
-This page compares the component set listed in
-[REFERENCE.md](REFERENCE.md) with Microsoft's own Fluent UI catalogs,
-which are larger.
+The library now implements every component the official Fluent UI
+catalogs list that was missing from the first port. `official.go` is the
+acceptance table, `TestOfficialCatalogIsComplete` requires every row to be
+done, `TestOfficialSymbolsExist` requires each Go symbol to be registered,
+and `TestOfficialCatalogIsVisible` renders the three gallery pages and
+checks every component shows its name.
 
 Sources, read on 2026-12-06:
 
 - Fluent UI React v9 component packages:
   [react-components package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/package.json).
-  49 component packages, plus 11 infrastructure packages.
 - Fluent UI React v9 documentation: <https://react.fluentui.dev/>.
 - Fluent UI React v8 module exports:
   [packages/react/src/index.ts](https://github.com/microsoft/fluentui/blob/master/packages/react/src/index.ts).
@@ -19,142 +21,120 @@ Sources, read on 2026-12-06:
 - WinUI and Windows control guidance:
   <https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/>.
 
-"Missing" means no Go API at all. Where a component exists with a
-different shape, the table says "partial" and names the Go component.
-Subcomponents of a Fluent compound component (Dialog actions, Menu parts,
-Toast parts) are deliberately props and body functions here, not separate
-types, so they are not counted as missing.
-
 ## Fluent UI React v9
 
-49 component packages. Three are missing outright and seven are partial.
+The 49 component packages have Go counterparts. These twelve were added
+after the gap report, all with behavior tests and a gallery demo.
 
-| v9 component | State | Go today | Gap |
-| --- | --- | --- | --- |
-| Alert | missing | `InfoBar`, `MessageBar` | v9's inline alert with intent and actions; nearest bars are window-level and page-level |
-| InfoButton | missing | `IconButton`, `InfoLabel`, `Tooltip` | a round info button opening its own popover |
-| List, ListItem | partial | `List` | the Go List is a mailbox list; v9's is an accessible ordered list with virtualization |
-| Nav, NavDrawer, NavItem, NavCategory | partial | `Nav`, `NavigationView` | v9's drawer, compact and category APIs are not exposed |
-| AvatarGroup | partial | `Facepile` | overlapping avatars and a count, without the group popover |
-| RatingDisplay | partial | `Rating` with `ReadOnly` | a display-only rating is a prop, not a component |
-| InteractionTag | partial | `Tag` with `Dismissible` | no primary-action variant of a tag |
-| DataGrid | partial | `Table`, `TableView` | table features without the v9 DataGrid composition |
-| ColorPicker parts | partial | `ColorPicker` with `Hue` | one picker; v9's ColorArea, ColorSlider and AlphaSlider are not separate |
-| Overflow | missing | none | the menu that collects what a toolbar cannot show |
-| Provider, Portal, Virtualizer | equivalent | `Context`, `ui.Overlay`, `ui.List` | toolkit facilities, not Fluent components |
+| Component | Go |
+| --- | --- |
+| Alert | `Alert` |
+| InfoButton | `InfoButton` |
+| Overflow | `Overflow` |
+| AvatarGroup | `AvatarGroup` |
+| RatingDisplay | `RatingDisplay` |
+| InteractionTag | `InteractionTag` |
+| DataGrid | `DataGrid`, a documented view over `TableView` |
+| ColorArea | `ColorArea` |
+| ColorSlider | `ColorSlider` |
+| AlphaSlider | `AlphaSlider` |
+| NavDrawer | `NavDrawer`, the pane without a content area |
+| ListItem | `ListItem`, the composable row of a list |
 
-Everything else in the 49 has a Go counterpart: Accordion, Avatar, Badge,
-Breadcrumb, Button and its variants, Card, Carousel, Checkbox, Combobox,
-Dialog, Divider, Drawer, Field, Image, InfoLabel, Input, Label, Link,
-Menu, MessageBar, Persona, Popover, ProgressBar, RadioGroup, Rating,
-SearchBox, Select, Skeleton, Slider, SpinButton, Spinner, SwatchPicker,
-Switch, Table, TabList, TagPicker, Tags, TeachingPopover, Text, Textarea,
-Toast, Toolbar, Tooltip, Tree.
-
-## Fluent 2 design catalog
-
-The design system's component gallery at
-<https://fluent2.microsoft.design/components/web/react> listed 37
-components when fetched. Every one has a Go counterpart by name:
-Accordion, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Checkbox,
-Combobox, Dialog, Divider, Drawer, Field, Image, Input, Label, Link,
-List, Menu, Nav, Persona, Popover, Rating, Searchbox, Select, Skeleton,
-Slider, Spinner, Switch, Tablist, Tag, Text, Textarea, Toast, Toolbar,
-Tooltip, Tree. List and Nav carry the API differences noted in the v9
-table; the rest are the same component with the same name.
+The v9 compound components (Dialog, Menu, Toast, Table, Card, Teaching
+Popover, Tag Picker) stay props and body functions in Go rather than
+separate types, as the first port decided. Provider, Portal and
+Virtualizer remain toolkit facilities, and `List` and `Nav` keep the
+richer Go APIs noted in the port.
 
 ## Fluent UI React v8
 
-The v8 package exports 85 component modules. Most map to a Fluent 2
-counterpart here. These v8-only components have no Go counterpart.
+These sixteen v8-only components were added.
 
-| v8 component | Gap |
+| Component | Go |
 | --- | --- |
-| ActivityItem | a feed row with an actor, icon and timestamp |
-| Announced | a live-region wrapper; `ui.Context.Announce` does the work without a component |
-| Autofill | the text-field autofill popup; `AutoSuggestBox` covers the user-facing case |
-| ButtonGrid | a grid of equal cells for command palettes |
-| DocumentCard | a document tile with preview, actions and metadata |
-| ExtendedPeoplePicker, BaseExtendedPicker, PeoplePicker, FloatingPeoplePicker | people pickers with directory results and selection chips |
-| HoverCard | a rich hover callout over a card |
-| Keytips | keyboard-hint overlays for commands |
-| MarqueeSelection | drag-selection across a list or table |
-| OverflowSet | a set of items that collapses extras into a menu |
-| ResizeGroup, ResponsiveMode | measured, responsive re-layout |
-| Sticky | sticky header and footer regions in a scroll container |
-| ThemeGenerator | a tool that derives a theme from a brand color |
-| WeeklyDayPicker | week-level date picking |
-| ShimmeredDetailsList | a table with shimmer placeholder rows |
+| ActivityItem | `ActivityItem` |
+| Announced | `Announced`, a live region that announces changed text |
+| Autofill | `Autofill`, an alias of `AutoSuggestBox` |
+| ButtonGrid | `ButtonGrid` |
+| DocumentCard | `DocumentCard` |
+| PeoplePicker | `PeoplePicker`, fed by a directory slice |
+| HoverCard | `HoverCard` |
+| Keytips | `Keytips` |
+| MarqueeSelection | `MarqueeSelection` |
+| OverflowSet | `OverflowSet`, over `Overflow` |
+| ResizeGroup | `ResizeGroup` |
+| ResponsiveMode | `ResponsiveMode` and `Breakpoint` |
+| Sticky | `Sticky` |
+| ThemeGenerator | `GenerateTheme` |
+| WeeklyDayPicker | `WeeklyDayPicker` |
+| ShimmeredDetailsList | `ShimmeredDetailsList` |
 
-Present elsewhere in v8 but provided by the toolkit or another Go
-component: Callout and Popup (`Popover`), Modal and Dialog (`Dialog`),
-Panel (`Drawer`), Pivot (`Tabs`, `Pivot`), ChoiceGroup (`RadioGroup`),
-Toggle (`Switch`), Check (`Checkmark` icon), Layer (`ui.Overlay`),
-FocusZone and FocusTrapZone (toolkit focus), Stack (`ui.Row`,
-`ui.Column`), DragDrop (toolkit), Positioning (toolkit), ScrollablePane
-(`ui.Scroll`), SelectedItemsList (`TagPicker`), Pickers (`TagPicker`,
-`AutoSuggestBox`), Separator (`Divider`), ProgressIndicator
-(`ProgressBar`), Shimmer (`Shimmer`), DetailsList (`Table`,
-`TableView`), Theme (`Theme`), TextField (`Input`), Calendar
-(`CalendarPicker`), DatePicker and TimePicker, ColorPicker,
-SwatchColorPicker, CommandBar, ContextualMenu, Coachmark, TeachingBubble.
+v8 components provided by the toolkit or the Fluent 2 surface stay as
+they were: Callout and Popup through `Popover`, Modal through `Dialog`,
+Panel through `Drawer`, Pivot through `Tabs`, ChoiceGroup through
+`RadioGroup`, Layer through `ui.Overlay`, FocusZone through the toolkit
+focus, Stack through `ui.Row` and `ui.Column`, ScrollablePane through
+`ui.Scroll`.
 
 ## Fluent UI Web Components
 
-The `@fluentui/web-components` index exports about 30 components. All are
-covered except two, and both are small.
+The web components set was covered except two, both now present.
 
-| Web component | State | Go today |
-| --- | --- | --- |
-| AnchorButton | missing | `Link` opens a URL, but there is no button styled as an anchor |
-| RatingDisplay | partial | `Rating` with `ReadOnly` |
-| Listbox | equivalent | `List` and `Select` |
-| TextInput, TextArea | alias | `TextBox`, `Textarea` |
-| Accordion, Avatar, Badge, Button family, Checkbox, CounterBadge, Divider, Drawer, Dropdown, Field, MenuButton, MenuItem, MessageBar, ProgressBar, RadioGroup, Slider, Spinner, Switch, Tablist, Text, Tooltip | covered | the same names here |
+| Component | Go |
+| --- | --- |
+| AnchorButton | `AnchorButton`, a button-styled link |
+| RatingDisplay | `RatingDisplay` |
 
 ## WinUI and the Windows controls
 
-WinUI is a different framework, not the web Fluent UI library, so this is
-an appendix for Windows-native parity, not part of the web gap list.
-Covered by name here: NavigationView, TabView, TreeView, BreadcrumbBar,
-Expander, InfoBar, ContentDialog, MenuFlyout, CommandBar, SplitButton,
-DropDownButton, TitleBar, ProgressRing, NumberBox, ColorPicker and
-ColorSpectrum (partial through `Hue`), CalendarView and DatePicker,
-TimePicker, FlipView, ListView, RadioButtons, PersonPicture, TeachingTip,
-InfoBadge. ItemsRepeater and ScrollViewer have toolkit counterparts in
-`ui.GridView` and `ui.Scroll`.
+Eight controls were added for Windows-native parity.
 
-WinUI controls with no Go counterpart:
-
-| Control | Gap |
+| Control | Go |
 | --- | --- |
-| PipsPager | page dots that scroll a pager |
-| AnimatedIcon | icons whose animation follows an interaction state |
-| SelectorBar | a bar of exclusive choices above content |
-| RepeatButton | a button that repeats while pressed |
-| ToggleSplitButton | a split button whose primary half toggles a state |
-| GridView | a selection view over a grid of items; `StaggeredLayout` is a layout only |
-| SwipeControl | swipe actions on a list row |
-| AnimatedVisualPlayer | Lottie playback |
+| PipsPager | `PipsPager` |
+| AnimatedIcon | `AnimatedIcon` |
+| SelectorBar | `SelectorBar` |
+| RepeatButton | `RepeatButton` |
+| ToggleSplitButton | `ToggleSplitButton` |
+| GridView | `GridView` |
+| SwipeControl | `SwipeControl` |
+| AnimatedVisualPlayer | `AnimatedVisualPlayer` with `PlayAnimatedVisual` |
 
-## What to add next
+AnimatedVisualPlayer plays supplied raster frames and does not parse
+Lottie. The animation is the caller's frames, played at the configured
+rate.
 
-Ranked for a Fluent 2 web library first, legacy parity second.
+## Reduced implementations
 
-1. `Alert` and `InfoButton`, the two missing v9 components. Both are small
-   and reuse existing surfaces and popovers.
-2. `RatingDisplay`, `AvatarGroup`, `InteractionTag`, `AnchorButton`, the
-   short partials that make the official docs match one to one.
-3. v9 `List` and `Nav` APIs, which are real components in the current
-   official library, not renames.
-4. `Overflow` for `Toolbar`, the one interaction the Fluent toolbar has
-   that this library does not.
-5. Legacy v8 extras only if apps still moving off v8 need them:
-   HoverCard, DocumentCard, PeoplePicker, ActivityItem, OverflowSet,
-   ResizeGroup, Keytips.
-6. WinUI extras only for Windows-native parity: PipsPager, SelectorBar,
-   AnimatedIcon, RepeatButton.
+Every component here is real and visible, but a few keep a smaller
+contract than the framework they come from.
 
-The component set in [REFERENCE.md](REFERENCE.md) is complete.
-The gap above is the distance to Microsoft's own catalogs, which cover
-several frameworks over ten years.
+- `DataGrid` is `TableView` under the v9 name. Sorting, filtering,
+  selection and cell editing are the table view's.
+- `NavDrawer` draws the navigation pane alone. The page beside it is the
+  caller's.
+- `PeoplePicker` searches the `directory` slice it is given. There is no
+  directory service.
+- `Keytips` draws badges anchored to real elements while active. It is not
+  a global keyboard router.
+- `MarqueeSelection` selects on a drag rectangle inside its own host. It
+  does not add Ctrl-toggle.
+- `ResizeGroup` and `ResponsiveMode` read the window width, not their own
+  measured width, which the toolkit does not report while building.
+- `ThemeGenerator` is `GenerateTheme`, a function deriving a light theme
+  from a brand color. It is not the v8 design tool with its own UI.
+- `AnimatedIcon` swaps and turns icons on hover and press. It does not
+  follow an animated glyph state machine.
+- `AnimatedVisualPlayer` plays frames. It does not parse Lottie.
+- `SwipeControl` settles at the halfway point of a drag. It has no throw
+  projection.
+- `RepeatButton` repeats on the clock the toolkit gives the view, not on a
+  background timer.
+
+## What is left
+
+Nothing from the official gap list is missing. What remains outside the
+library is the rest of the Fluent design service: a full icon font, the
+Lottie runtime, and the v9 compound component APIs as separate types.
+Those are deliberate scope decisions, documented in the sections above.

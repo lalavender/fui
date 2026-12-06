@@ -6,6 +6,8 @@ package main
 
 import (
 	"fmt"
+	"image"
+	"image/color"
 	"log"
 	"time"
 
@@ -88,6 +90,22 @@ type app struct {
 	treeView   fui.TreeViewState
 	navState   fui.NavigationState
 	router     *fui.Router
+
+	listItem    int
+	gridModel   fui.TableModel
+	gridState   fui.TableViewState
+	people      []fui.Person
+	keytipsOn   bool
+	marquee     fui.MarqueeState
+	pips        int
+	selector    int
+	gridSel     int
+	toggleSplit bool
+	repeats     int
+	week        time.Time
+	shimmering  bool
+	announce    string
+	visual      *fui.AnimatedVisualPlayer
 }
 
 var options = []string{"Small", "Medium", "Large"}
@@ -144,6 +162,9 @@ func (a *app) sidebar(c *fui.Context) {
 		{Label: "Media", Icon: fui.Play},
 		{Label: "Menus", Icon: fui.More},
 		{Label: "Shell", Icon: fui.Folder},
+		{Label: "Official v9", Icon: fui.Warning},
+		{Label: "Legacy v8", Icon: fui.Document},
+		{Label: "Windows & web", Icon: fui.Grid},
 		{Label: "Tokens", Icon: fui.Settings},
 	}
 	col := ui.Column(c.Context).Width(240).FillHeight().Padding(12, 8).
@@ -265,6 +286,27 @@ func newApp() *app {
 				fui.PaneItem{Key: "settings", Title: "Settings", Icon: fui.Settings},
 			},
 		},
+		gridModel: fui.TableModel{
+			Columns: []fui.TableColumn{
+				{Header: "Name", Width: 100},
+				{Header: "Role", Width: 90},
+				{Header: "Status"},
+			},
+			Rows: [][]string{
+				{"Ada", "Math", "Active"},
+				{"Grace", "Navy", "Away"},
+				{"Alan", "Crypto", "Active"},
+			},
+		},
+		gridState: fui.TableViewState{SortCol: -1, Selected: -1, EditingRow: -1, EditingCol: -1},
+		people:    []fui.Person{{Name: "Ada Lovelace", Email: "ada@example.com"}},
+		marquee:   fui.MarqueeState{Selected: map[int]bool{}},
+		pips:      1,
+		selector:  1,
+		gridSel:   0,
+		week:      time.Date(2026, 1, 7, 12, 0, 0, 0, time.Local),
+		announce:  "Ready",
+		visual:    &fui.AnimatedVisualPlayer{Frames: playerFrames(), FPS: 4, Playing: true},
 		router: fui.NewRouter(
 			fui.Route{Path: "/one", View: func(c *fui.Context) {
 				fui.Title1(c, "Route one")
@@ -903,13 +945,15 @@ var illustration = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/sv
 var pageTitles = []string{
 	"Overview", "Button", "Fields", "Choice", "Selection", "Pickers",
 	"Navigation", "Overlays", "Display", "Data", "Feedback", "Surfaces",
-	"Layout", "Media", "Menus", "Shell", "Tokens",
+	"Layout", "Media", "Menus", "Shell", "Official v9", "Legacy v8",
+	"Windows & web", "Tokens",
 }
 
 var pageViews = []func(*fui.Context, *app){
 	overviewPage, buttonsPage, fieldsPage, choicePage, selectionPage, pickersPage,
 	navigationPage, overlaysPage, displayPage, dataPage, feedbackPage, surfacesPage,
-	layoutPage, mediaPage, menusPage, shellPage, tokensPage,
+	layoutPage, mediaPage, menusPage, shellPage, officialV9Page, legacyPage,
+	windowsPage, tokensPage,
 }
 
 func surfacesPage(c *fui.Context, a *app) {
@@ -1196,4 +1240,326 @@ func shellPage(c *fui.Context, a *app) {
 		})
 		fui.Frame(c, func() { a.router.View(c) }).Height(140)
 	})
+}
+
+type officialDemo struct {
+	Name  string
+	Build func(*fui.Context, *app)
+}
+
+var directoryPeople = []fui.Person{
+	{Name: "Grace Hopper", Email: "grace@example.com"},
+	{Name: "Alan Turing", Email: "alan@example.com"},
+	{Name: "Katherine Johnson", Email: "katherine@example.com"},
+}
+
+var officialV9Demos = []officialDemo{
+	{"Alert", func(c *fui.Context, a *app) {
+		fui.Alert(c, fui.MessageWarning, "Your session ends soon", fui.AlertProps{
+			Body:        "Save your work before the window closes.",
+			Dismissible: true,
+		})
+	}},
+	{"InfoButton", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(6).AlignItems(ui.Center).Children(func() {
+			fui.Body1(c, "Storage")
+			fui.InfoButton(c, "Storage", "Files count toward your team's plan.")
+		})
+	}},
+	{"Overflow", func(c *fui.Context, a *app) {
+		fui.Overflow(c, 2, []func(){
+			func() { fui.Button(c, "Cut", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+			func() { fui.Button(c, "Copy", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+			func() { fui.Button(c, "Paste", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+		}, menuItems(a))
+	}},
+	{"AvatarGroup", func(c *fui.Context, a *app) {
+		fui.AvatarGroup(c, people, fui.AvatarGroupProps{Max: 3})
+	}},
+	{"RatingDisplay", func(c *fui.Context, a *app) {
+		fui.RatingDisplay(c, 4.4, 5, fui.RatingDisplayProps{Count: 128})
+	}},
+	{"InteractionTag", func(c *fui.Context, a *app) {
+		tag := ui.Row(c.Context)
+		tag.Children(func() {
+			fui.InteractionTag(c, "Design", fui.InteractionTagProps{
+				Icon:          fui.Edit,
+				OnClick:       func() { a.action = "Tag chosen" },
+				SecondaryIcon: fui.More,
+				OnSecondary:   func() { a.action = "More" },
+				Dismissible:   true,
+				OnDismiss:     func() { a.action = "Dismissed" },
+			})
+		})
+	}},
+	{"DataGrid", func(c *fui.Context, a *app) {
+		fui.DataGrid(c, &a.gridModel, &a.gridState, fui.TableViewProps{Height: 200, Label: "Grid"})
+	}},
+	{"ColorArea", func(c *fui.Context, a *app) {
+		fui.ColorArea(c, &a.color)
+	}},
+	{"ColorSlider", func(c *fui.Context, a *app) {
+		fui.ColorSlider(c, &a.color)
+	}},
+	{"AlphaSlider", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(10).AlignItems(ui.Center).Children(func() {
+			fui.AlphaSlider(c, &a.color)
+			ui.Box(c.Context).Size(28, 28).Radius(4).Border(1, c.Theme.C.NeutralStroke1).Background(a.color)
+		})
+	}},
+	{"NavDrawer", func(c *fui.Context, a *app) {
+		box := ui.Box(c.Context).Width(240).Height(280).Border(1, c.Theme.C.NeutralStroke2).Radius(c.Theme.R.Medium).Clip()
+		box.Children(func() {
+			fui.NavDrawer(c, &a.navState, fui.NavigationViewProps{Title: "Workspace", Logo: fui.Folder})
+		})
+	}},
+	{"ListItem", func(c *fui.Context, a *app) {
+		for i, item := range []struct{ title, sub string }{
+			{"Overview", "Everything at a glance"},
+			{"Activity", "What changed today"},
+		} {
+			i := i
+			fui.ListItem(c, item.title, func() { a.listItem = i }, fui.ListItemProps{
+				Secondary: item.sub,
+				Selected:  a.listItem == i,
+			})
+		}
+	}},
+}
+
+var legacyDemos = []officialDemo{
+	{"ActivityItem", func(c *fui.Context, a *app) {
+		fui.ActivityItem(c, "Ada shared the design", "09:12", fui.ActivityItemProps{
+			Body:        "Two files changed.",
+			PersonaName: "Ada Lovelace",
+		})
+	}},
+	{"Announced", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(8).AlignItems(ui.Center).Children(func() {
+			fui.Button(c, "Change message", fui.ButtonProps{OnClick: func() {
+				if a.announce == "Ready" {
+					a.announce = "Saved"
+				} else {
+					a.announce = "Ready"
+				}
+			}})
+			fui.Announced(c, a.announce)
+			fui.Caption1(c, "Live region: "+a.announce).TextColor(c.Theme.C.NeutralForeground3)
+		})
+	}},
+	{"Autofill", func(c *fui.Context, a *app) {
+		fui.Autofill(c, &a.suggestion, []string{"Go", "Rust", "TypeScript", "Swift"})
+	}},
+	{"ButtonGrid", func(c *fui.Context, a *app) {
+		fui.ButtonGrid(c, []fui.ButtonGridItem{
+			{Label: "New", Icon: fui.Add, OnClick: func() { a.action = "New" }},
+			{Label: "Open", Icon: fui.Open, OnClick: func() { a.action = "Open" }},
+			{Label: "Save", Icon: fui.Save, OnClick: func() { a.action = "Save" }},
+		}, fui.ButtonGridProps{})
+	}},
+	{"DocumentCard", func(c *fui.Context, a *app) {
+		fui.DocumentCard(c, "Design review", fui.DocumentCardProps{
+			Subtitle: "12 pages, updated today",
+			Preview: func() {
+				ui.Row(c.Context).Fill().Center().Children(func() {
+					ui.Icon(c.Context, fui.Document).FontSize(32)
+				})
+			},
+			Actions: func() {
+				fui.Button(c, "Open", fui.ButtonProps{Appearance: fui.AppearanceSubtle})
+			},
+		})
+	}},
+	{"HoverCard", func(c *fui.Context, a *app) {
+		anchor := fui.Button(c, "Hover me", fui.ButtonProps{})
+		fui.HoverCard(c, anchor, func() {
+			ui.Column(c.Context).Gap(4).Width(260).Children(func() {
+				fui.Body1Strong(c, "Hover card")
+				fui.Caption1(c, "A rich card on hover and focus.").TextColor(c.Theme.C.NeutralForeground3)
+			})
+		})
+	}},
+	{"WeeklyDayPicker", func(c *fui.Context, a *app) {
+		fui.WeeklyDayPicker(c, &a.week, fui.WeeklyDayPickerProps{})
+	}},
+	{"PeoplePicker", func(c *fui.Context, a *app) {
+		fui.PeoplePicker(c, &a.people, directoryPeople, fui.PeoplePickerProps{Placeholder: "Add people", Label: "People"})
+	}},
+	{"Keytips", func(c *fui.Context, a *app) {
+		save := fui.Button(c, "Save", fui.ButtonProps{})
+		del := fui.Button(c, "Delete", fui.ButtonProps{Danger: true})
+		ui.Row(c.Context).Gap(8).AlignItems(ui.Center).Children(func() {
+			fui.ToggleButton(c, &a.keytipsOn, "Key tips")
+		})
+		fui.Keytips(c, &a.keytipsOn, []fui.Keytip{
+			{Key: "S", Target: save, Label: "Save"},
+			{Key: "D", Target: del, Label: "Delete"},
+		})
+	}},
+	{"MarqueeSelection", func(c *fui.Context, a *app) {
+		items := make([]func(), 6)
+		for i := range items {
+			i := i
+			items[i] = func() {
+				ui.Row(c.Context).Fill().Center().Children(func() {
+					fui.Body1(c, fmt.Sprintf("%d", i+1))
+				})
+			}
+		}
+		fui.MarqueeSelection(c, &a.marquee, items, fui.MarqueeSelectionProps{CellWidth: 100, CellHeight: 40, Label: "Cells"})
+	}},
+	{"OverflowSet", func(c *fui.Context, a *app) {
+		fui.OverflowSet(c, 2, []func(){
+			func() { fui.Button(c, "One", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+			func() { fui.Button(c, "Two", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+			func() { fui.Button(c, "Three", fui.ButtonProps{Appearance: fui.AppearanceSubtle}) },
+		}, menuItems(a))
+	}},
+	{"ResizeGroup", func(c *fui.Context, a *app) {
+		fui.ResizeGroup(c, 700, func() {
+			fui.Body1(c, "Wide layout")
+		}, func() {
+			fui.Body1(c, "Narrow layout")
+		})
+	}},
+	{"ResponsiveMode", func(c *fui.Context, a *app) {
+		fui.Body1(c, "Breakpoint: "+breakpointName(fui.ResponsiveMode(c)))
+	}},
+	{"Sticky", func(c *fui.Context, a *app) {
+		fui.Sticky(c, func() {
+			fui.Body1Strong(c, "Pinned header")
+		}, func() {
+			for i := 0; i < 12; i++ {
+				fui.Body1(c, fmt.Sprintf("Row %d", i+1))
+			}
+		}, fui.StickyProps{Height: 220})
+	}},
+	{"ThemeGenerator", func(c *fui.Context, a *app) {
+		derived := fui.GenerateTheme(ui.Hex("#d13438"))
+		ui.Row(c.Context).Gap(6).Children(func() {
+			for _, swatch := range []ui.Color{
+				derived.C.BrandBackground,
+				derived.C.BrandBackgroundHover,
+				derived.C.BrandBackgroundPress,
+				derived.C.BrandBackground2,
+			} {
+				ui.Box(c.Context).Size(36, 36).Radius(4).Border(1, derived.C.NeutralStroke2).Background(swatch)
+			}
+		})
+	}},
+	{"ShimmeredDetailsList", func(c *fui.Context, a *app) {
+		fui.Switch(c, &a.shimmering, "Loading")
+		fui.ShimmeredDetailsList(c, &a.gridModel, &a.gridState, a.shimmering, fui.TableViewProps{Height: 180, Label: "List"})
+	}},
+}
+
+var windowsDemos = []officialDemo{
+	{"AnchorButton", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Children(func() {
+			fui.AnchorButton(c, "Open the docs", "https://mygo.egoist.dev", fui.LinkProps{External: true})
+		})
+	}},
+	{"PipsPager", func(c *fui.Context, a *app) {
+		fui.PipsPager(c, &a.pips, 5, fui.PipsPagerProps{})
+	}},
+	{"AnimatedIcon", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(8).AlignItems(ui.Center).Children(func() {
+			fui.AnimatedIcon(c, fui.Settings, fui.Refresh, fui.AnimatedIconProps{})
+			fui.Caption1(c, "Hover the icon").TextColor(c.Theme.C.NeutralForeground3)
+		})
+	}},
+	{"SelectorBar", func(c *fui.Context, a *app) {
+		fui.SelectorBar(c, &a.selector, []string{"Day", "Week", "Month"}, fui.SelectorBarProps{})
+	}},
+	{"RepeatButton", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(8).AlignItems(ui.Center).Children(func() {
+			fui.RepeatButton(c, "Repeat", func() { a.repeats++ }, fui.ButtonProps{})
+			fui.Caption1(c, fmt.Sprintf("%d repeats", a.repeats)).TextColor(c.Theme.C.NeutralForeground3)
+		})
+	}},
+	{"ToggleSplitButton", func(c *fui.Context, a *app) {
+		fui.ToggleSplitButton(c, &a.toggleSplit, "Bold", menuItems(a), fui.MenuButtonProps{})
+	}},
+	{"GridView", func(c *fui.Context, a *app) {
+		fui.GridView(c, 6, func(i int) {
+			fui.Body1(c, fmt.Sprintf("Item %d", i+1))
+		}, &a.gridSel, fui.GridViewProps{Cols: 2, CellWidth: 140, CellHeight: 72})
+	}},
+	{"SwipeControl", func(c *fui.Context, a *app) {
+		fui.SwipeControl(c, []fui.SwipeAction{
+			{Label: "Pin", Icon: fui.Pin, OnSelect: func() { a.action = "Pinned" }},
+			{Label: "Delete", Icon: fui.Delete, OnSelect: func() { a.action = "Deleted" }},
+		}, func() {
+			fui.Body1(c, "Swipe this row to the left")
+		}, fui.SwipeControlProps{})
+	}},
+	{"AnimatedVisualPlayer", func(c *fui.Context, a *app) {
+		ui.Row(c.Context).Gap(10).AlignItems(ui.Center).Children(func() {
+			fui.PlayAnimatedVisual(c, a.visual)
+			fui.Caption1(c, fmt.Sprintf("Frame %d", a.visual.Frame)).TextColor(c.Theme.C.NeutralForeground3)
+		})
+	}},
+}
+
+func breakpointName(b fui.Breakpoint) string {
+	switch b {
+	case fui.BreakpointSmall:
+		return "small"
+	case fui.BreakpointMedium:
+		return "medium"
+	case fui.BreakpointLarge:
+		return "large"
+	}
+	return "xlarge"
+}
+
+func playerFrames() []*ui.Bitmap {
+	frames := make([]*ui.Bitmap, 0, 4)
+	for i := 0; i < 4; i++ {
+		img := image.NewRGBA(image.Rect(0, 0, 32, 32))
+		for y := 0; y < 32; y++ {
+			for x := 0; x < 32; x++ {
+				img.Set(x, y, color.RGBA{R: 15, G: 108, B: 189, A: 255})
+			}
+		}
+		for y := 10; y < 22; y++ {
+			for x := 4 + i*6; x < 10+i*6 && x < 32; x++ {
+				img.Set(x, y, color.RGBA{R: 255, G: 255, B: 255, A: 255})
+			}
+		}
+		frames = append(frames, ui.NewBitmap(img))
+	}
+	return frames
+}
+
+func officialPage(c *fui.Context, a *app, title, subtitle string, demos []officialDemo) {
+	t := c.Theme
+	fui.Title2(c, title)
+	fui.Body1(c, subtitle).TextColor(t.C.NeutralForeground2)
+	for i := 0; i < len(demos); i += 2 {
+		i := i
+		row := ui.Row(c.Context).Gap(16).AlignItems(ui.Start)
+		row.Children(func() {
+			for j := i; j < i+2 && j < len(demos); j++ {
+				demo := demos[j]
+				col := ui.Column(c.Context).Gap(6).Width(340)
+				col.Children(func() {
+					fui.Caption1(c, demo.Name).TextColor(t.C.NeutralForeground3)
+					demo.Build(c, a)
+				})
+			}
+		})
+	}
+}
+
+func officialV9Page(c *fui.Context, a *app) {
+	officialPage(c, a, "Official v9", "The Fluent UI React v9 components the gap report found missing or partial.", officialV9Demos)
+}
+
+func legacyPage(c *fui.Context, a *app) {
+	officialPage(c, a, "Legacy v8", "Fluent UI React v8 components with no Fluent 2 counterpart here.", legacyDemos)
+}
+
+func windowsPage(c *fui.Context, a *app) {
+	officialPage(c, a, "Windows & web", "Fluent UI Web Components and WinUI controls.", windowsDemos)
 }
