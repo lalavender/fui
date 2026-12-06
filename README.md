@@ -97,7 +97,9 @@ the library already had a name, the reference name is a documented alias:
 | Utilities | EventBus, Event, Launcher, Hotkey, QRCode, Watermark, Captcha |
 
 The full signatures are in [docs/COVERAGE.md](docs/COVERAGE.md), the
-reference mapping in [docs/REFERENCE.md](docs/REFERENCE.md).
+reference mapping in [docs/REFERENCE.md](docs/REFERENCE.md), and the gap to
+Microsoft's own Fluent UI catalogs in
+[docs/OFFICIAL-GAPS.md](docs/OFFICIAL-GAPS.md).
 
 ![Media page](docs/screenshots/light-media.png)
 
