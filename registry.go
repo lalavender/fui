@@ -126,4 +126,12 @@ var ComponentRegistry = map[string]any{
 	"GridView":             GridView,
 	"SwipeControl":         SwipeControl,
 	"AnimatedVisualPlayer": AnimatedVisualPlayer{},
+	"PeoplePicker":         PeoplePicker,
+	"Keytips":              Keytips,
+	"MarqueeSelection":     MarqueeSelection,
+	"OverflowSet":          OverflowSet,
+	"ResizeGroup":          ResizeGroup,
+	"ResponsiveMode":       ResponsiveMode,
+	"Sticky":               Sticky,
+	"GenerateTheme":        GenerateTheme,
 }
