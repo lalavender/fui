@@ -1,0 +1,75 @@
+package fui
+
+// OfficialSource is the Microsoft catalog a component comes from.
+type OfficialSource string
+
+const (
+	// OfficialV9 is Fluent UI React v9.
+	OfficialV9 OfficialSource = "v9"
+	// OfficialV8 is Fluent UI React v8.
+	OfficialV8 OfficialSource = "v8"
+	// OfficialWeb is Fluent UI Web Components.
+	OfficialWeb OfficialSource = "web"
+	// OfficialWinUI is WinUI and the Windows controls.
+	OfficialWinUI OfficialSource = "winui"
+)
+
+// OfficialComponent maps a component found missing from the official
+// Fluent UI catalogs to the Go symbol that now implements it.
+type OfficialComponent struct {
+	Name   string
+	Go     string
+	Source OfficialSource
+	Done   bool
+	Note   string
+}
+
+// OfficialComponents is the acceptance table for the official catalog
+// work: every row must be implemented, registered, and shown in the
+// gallery.
+var OfficialComponents = []OfficialComponent{
+	// Fluent UI React v9, missing or partial in the first port.
+	{Name: "Alert", Done: true, Go: "Alert", Source: OfficialV9},
+	{Name: "InfoButton", Done: true, Go: "InfoButton", Source: OfficialV9},
+	{Name: "Overflow", Done: true, Go: "Overflow", Source: OfficialV9},
+	{Name: "AvatarGroup", Done: true, Go: "AvatarGroup", Source: OfficialV9},
+	{Name: "RatingDisplay", Done: true, Go: "RatingDisplay", Source: OfficialV9},
+	{Name: "InteractionTag", Done: true, Go: "InteractionTag", Source: OfficialV9},
+	{Name: "DataGrid", Go: "DataGrid", Source: OfficialV9},
+	{Name: "ColorArea", Go: "ColorArea", Source: OfficialV9},
+	{Name: "ColorSlider", Go: "ColorSlider", Source: OfficialV9},
+	{Name: "AlphaSlider", Go: "AlphaSlider", Source: OfficialV9},
+	{Name: "NavDrawer", Go: "NavDrawer", Source: OfficialV9},
+	{Name: "ListItem", Go: "ListItem", Source: OfficialV9},
+
+	// Fluent UI React v8 components with no Fluent 2 counterpart here.
+	{Name: "ActivityItem", Done: true, Go: "ActivityItem", Source: OfficialV8},
+	{Name: "Announced", Done: true, Go: "Announced", Source: OfficialV8},
+	{Name: "Autofill", Done: true, Go: "Autofill", Source: OfficialV8},
+	{Name: "ButtonGrid", Done: true, Go: "ButtonGrid", Source: OfficialV8},
+	{Name: "DocumentCard", Done: true, Go: "DocumentCard", Source: OfficialV8},
+	{Name: "PeoplePicker", Go: "PeoplePicker", Source: OfficialV8},
+	{Name: "HoverCard", Done: true, Go: "HoverCard", Source: OfficialV8},
+	{Name: "Keytips", Go: "Keytips", Source: OfficialV8},
+	{Name: "MarqueeSelection", Go: "MarqueeSelection", Source: OfficialV8},
+	{Name: "OverflowSet", Go: "OverflowSet", Source: OfficialV8},
+	{Name: "ResizeGroup", Go: "ResizeGroup", Source: OfficialV8},
+	{Name: "ResponsiveMode", Go: "ResponsiveMode", Source: OfficialV8},
+	{Name: "Sticky", Go: "Sticky", Source: OfficialV8},
+	{Name: "ThemeGenerator", Go: "GenerateTheme", Source: OfficialV8, Note: "the v8 tool is a function here"},
+	{Name: "WeeklyDayPicker", Done: true, Go: "WeeklyDayPicker", Source: OfficialV8},
+	{Name: "ShimmeredDetailsList", Done: true, Go: "ShimmeredDetailsList", Source: OfficialV8},
+
+	// Fluent UI Web Components.
+	{Name: "AnchorButton", Done: true, Go: "AnchorButton", Source: OfficialWeb},
+
+	// WinUI and the Windows controls.
+	{Name: "PipsPager", Go: "PipsPager", Source: OfficialWinUI},
+	{Name: "AnimatedIcon", Go: "AnimatedIcon", Source: OfficialWinUI},
+	{Name: "SelectorBar", Go: "SelectorBar", Source: OfficialWinUI},
+	{Name: "RepeatButton", Go: "RepeatButton", Source: OfficialWinUI},
+	{Name: "ToggleSplitButton", Go: "ToggleSplitButton", Source: OfficialWinUI},
+	{Name: "GridView", Go: "GridView", Source: OfficialWinUI},
+	{Name: "SwipeControl", Go: "SwipeControl", Source: OfficialWinUI},
+	{Name: "AnimatedVisualPlayer", Go: "AnimatedVisualPlayer", Source: OfficialWinUI},
+}
