@@ -1,0 +1,1496 @@
+[
+ {
+  "id": "accessibilitycolorcontrast",
+  "name": "Color Contrast",
+  "description": "High contrast design ensures accessibility for all users.",
+  "group": "Accessibility",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-overview"
+ },
+ {
+  "id": "accessibilitykeyboard",
+  "name": "Keyboard Navigation",
+  "description": "Keyboard-friendly design enables seamless interactions.",
+  "group": "Accessibility",
+  "samples": [
+   "Automatic Tab Order",
+   "Manual Tab Order",
+   "Automatic Arrow Keys",
+   "Manual Arrow Keys",
+   "Accelerators",
+   "Access Keys"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-overview"
+ },
+ {
+  "id": "accessibilityscreenreader",
+  "name": "Screen Reader",
+  "description": "Inclusive design ensures meaningful content for assistive technologies.",
+  "group": "Accessibility",
+  "samples": [
+   "Name From Content",
+   "Name From Header",
+   "Name On List View",
+   "Name On Image",
+   "Labeled By",
+   "Description and help text: add descriptions and help text to controls",
+   "Position in set: indicate the position of an element within a set",
+   "Remove a control from the content visual tree",
+   "Landmarks",
+   "Headings",
+   "Control Groups"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-overview"
+ },
+ {
+  "id": "acrylic",
+  "name": "AcrylicBrush",
+  "description": "A translucent material recommended for panel backgrounds.",
+  "group": "Styles",
+  "samples": [
+   "Default in-app acrylic brush.",
+   "Custom acrylic in-app brush.",
+   "Luminosity with in-app Acrylic."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.acrylicbrush"
+ },
+ {
+  "id": "animatedicon",
+  "name": "AnimatedIcon",
+  "description": "An element that displays and controls an icon that animates when the user interacts with the control.",
+  "group": "Styles",
+  "samples": [
+   "Adding AnimatedIcon to a button",
+   "Adding AnimatedIcon to a NavigationView"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedicon"
+ },
+ {
+  "id": "animatedvisualplayer",
+  "name": "AnimatedVisualPlayer",
+  "description": "An element to render and control playback of motion graphics.",
+  "group": "Media",
+  "samples": [
+   "Playback of a Lottie animation."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.animatedvisualplayer"
+ },
+ {
+  "id": "annotatedscrollbar",
+  "name": "AnnotatedScrollBar",
+  "description": "A control that extends a regular vertical scrollbar's functionality for an easy navigation through large collections.",
+  "group": "Scrolling",
+  "samples": [
+   "AnnotatedScrollBar linked to a ScrollView."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.annotatedscrollbar"
+ },
+ {
+  "id": "appbarbutton",
+  "name": "AppBarButton",
+  "description": "A button that's styled for use in a CommandBar.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "An AppBarButton with a symbol icon.",
+   "An AppBarButton with a bitmap icon.",
+   "An AppBarButton with a font icon.",
+   "An AppBarButton with a path icon.",
+   "An AppBarButton with a KeyboardAccelerator",
+   "An AppBarButton that opens a Flyout containing an input control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbarbutton"
+ },
+ {
+  "id": "appbarseparator",
+  "name": "AppBarSeparator",
+  "description": "A vertical line that's used to visually separate groups of commands in an app bar.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "AppBarButtons separated by AppBarSeparators."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbarseparator"
+ },
+ {
+  "id": "appbartogglebutton",
+  "name": "AppBarToggleButton",
+  "description": "A button that can be on, off, or indeterminate like a CheckBox, and is styled for use in an app bar or other specialized UI.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "An AppBarToggleButton with a symbol icon.",
+   "An AppBarToggleButton with a bitmap icon.",
+   "An AppBarToggleButton with a font icon.",
+   "A three-state AppBarToggleButton with a path icon."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.appbartogglebutton"
+ },
+ {
+  "id": "appnotification",
+  "name": "App notifications",
+  "description": "Send notifications that appear in the Action Center and as toast popups.",
+  "group": "Shell",
+  "samples": [
+   "Basic notification",
+   "Informational notification with logo and custom audio",
+   "Visual notification with hero image and attribution",
+   "Notification with AppNotification controls",
+   "Notification with ProgressBar"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.appnotifications.appnotification"
+ },
+ {
+  "id": "appwindow",
+  "name": "AppWindow",
+  "description": "A flexible, customizable window management system for app development.",
+  "group": "Windowing",
+  "samples": [
+   "Creating and customizing an AppWindow from a Window instance",
+   "Centering AppWindow on the screen using the available display area",
+   "AppWindow with OverlapedPresenter",
+   "Setting the minimum and maximum width / height on an AppWindow using OverlappedPresenter",
+   "Modal window with OverlappedPresenter using AppWindow",
+   "AppWindow with FullScreenPresenter",
+   "AppWindow with CompactOverlayPresenter"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.appwindow"
+ },
+ {
+  "id": "appwindowtitlebar",
+  "name": "AppWindowTitleBar",
+  "description": "Provides control over the app window title bar.",
+  "group": "Windowing",
+  "samples": [
+   "AppWindowTitleBar color customization",
+   "Extending content into the AppWindowTitleBar area",
+   "AppWindowTitleBar preferred theme and height options"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.appwindowtitlebar"
+ },
+ {
+  "id": "autosuggestbox",
+  "name": "AutoSuggestBox",
+  "description": "A control to provide suggestions as a user is typing.",
+  "group": "Text",
+  "samples": [
+   "A basic autosuggest box.",
+   "An AutoSuggestBox that provides a SearchBox experience"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.autosuggestbox"
+ },
+ {
+  "id": "badgenotificationmanager",
+  "name": "Badge notifications",
+  "description": "Show numeric or icon badges on your app\u2019s taskbar icon.",
+  "group": "Shell",
+  "samples": [
+   "Setting badge notifications with count",
+   "Setting badge notifications with Glyph"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.badgenotifications.badgenotificationmanager"
+ },
+ {
+  "id": "binding",
+  "name": "Binding",
+  "description": "Connecting UI elements to data for automatic synchronization and updates.",
+  "group": "Fundamentals",
+  "samples": [
+   "Binding between controls",
+   "Binding to a property in code-behind",
+   "Using a function in x:Bind",
+   "Using a converter in Binding",
+   "Binding to a view model",
+   "Binding with TargetNullValue",
+   "Binding a collection with data templates"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/data-binding"
+ },
+ {
+  "id": "border",
+  "name": "Border",
+  "description": "A container control that draws a boundary line, background, or both, around another object.",
+  "group": "Layout",
+  "samples": [
+   "A Border around a TextBlock."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.border"
+ },
+ {
+  "id": "breadcrumbbar",
+  "name": "BreadcrumbBar",
+  "description": "Shows the trail of navigation taken to the current location.",
+  "group": "Navigation",
+  "samples": [
+   "A BreadcrumbBar control",
+   "BreadCrumbBar Control with Custom DataTemplate"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.breadcrumbbar"
+ },
+ {
+  "id": "button",
+  "name": "Button",
+  "description": "A control that responds to user input and raises a Click event.",
+  "group": "Basic input",
+  "samples": [
+   "A simple Button with text content.",
+   "A Button with graphical content.",
+   "Built-in styles applied to Button.",
+   "Wrapping Buttons with large content"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.button"
+ },
+ {
+  "id": "calendardatepicker",
+  "name": "CalendarDatePicker",
+  "description": "A control that lets users pick a date value using a calendar.",
+  "group": "Date & time",
+  "samples": [
+   "CalendarDatePicker with a header and placeholder text."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.calendardatepicker"
+ },
+ {
+  "id": "calendarview",
+  "name": "CalendarView",
+  "description": "A control that presents a calendar for a user to choose a date from.",
+  "group": "Date & time",
+  "samples": [
+   "A basic calendar view."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.calendarview"
+ },
+ {
+  "id": "canvas",
+  "name": "Canvas",
+  "description": "A layout panel that supports absolute positioning of child elements relative to the top left corner of the canvas.",
+  "group": "Layout",
+  "samples": [
+   "A Canvas control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.canvas"
+ },
+ {
+  "id": "captureelementpreview",
+  "name": "Capture Element / Camera Preview",
+  "description": "A sample for doing a camera preview.",
+  "group": "Media",
+  "samples": [
+   "A MediaCapture preview displayed via a MediaPlayerElement."
+  ],
+  "docs": "https://learn.microsoft.com/uwp/api/windows.media.capture.mediacapture"
+ },
+ {
+  "id": "chart",
+  "name": "Chart",
+  "description": "A preview control for visualizing numeric, category, and date-time data.",
+  "group": "Media",
+  "samples": [
+   "Create a line chart with axes and a legend",
+   "Create a bar chart and sort its categories",
+   "Configure axes",
+   "Combine area, bar, and line series",
+   "Customize lines, markers, and data labels",
+   "Plot a time series",
+   "Update a series data source"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.charts.chart"
+ },
+ {
+  "id": "checkbox",
+  "name": "CheckBox",
+  "description": "A control that a user can select or clear.",
+  "group": "Basic input",
+  "samples": [
+   "A 2-state CheckBox.",
+   "A 3-state CheckBox.",
+   "Using a 3-state CheckBox."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.checkbox"
+ },
+ {
+  "id": "clipboard",
+  "name": "Clipboard",
+  "description": "Copy and paste text, images, and files to and from the system Clipboard.",
+  "group": "System",
+  "samples": [
+   "Copy text to the Clipboard",
+   "Paste text from the Clipboard",
+   "Copy and paste an image",
+   "Copy and paste files",
+   "Clipboard history and roaming options",
+   "Other clipboard operations"
+  ],
+  "docs": "https://learn.microsoft.com/uwp/api/windows.applicationmodel.datatransfer.clipboard"
+ },
+ {
+  "id": "color",
+  "name": "Color",
+  "description": "Balanced color design creates clarity and aesthetic harmony.",
+  "group": "Design",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/apps/design/signature-experiences/color"
+ },
+ {
+  "id": "colorpicker",
+  "name": "ColorPicker",
+  "description": "A control that displays a selectable color spectrum.",
+  "group": "Basic input",
+  "samples": [
+   "ColorPicker Properties."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.ColorPicker"
+ },
+ {
+  "id": "combobox",
+  "name": "ComboBox",
+  "description": "A drop-down list of items a user can select from.",
+  "group": "Basic input",
+  "samples": [
+   "A ComboBox with items defined inline and its width set.",
+   "A ComboBox with its ItemsSource set.",
+   "An editable ComboBox."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.combobox"
+ },
+ {
+  "id": "commandbar",
+  "name": "CommandBar",
+  "description": "A toolbar for displaying application-specific commands that handles layout and resizing of its contents.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "A command bar with labels on the side free floating in a page"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.commandbar"
+ },
+ {
+  "id": "commandbarflyout",
+  "name": "CommandBarFlyout",
+  "description": "A mini-toolbar displaying proactive commands, and an optional menu of commands.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "CommandBarFlyout for commands on an in-app object"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.commandbarflyout"
+ },
+ {
+  "id": "compactsizing",
+  "name": "Compact Sizing",
+  "description": "How to use a Resource Dictionary to enable compact sizing.",
+  "group": "Styles",
+  "samples": [
+   "Compact Sizing for controls"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/ui/controls/compact-sizing"
+ },
+ {
+  "id": "composition",
+  "name": "Composition",
+  "description": "Connect XAML elements to the Visual layer and apply transforms and clips.",
+  "group": "Motion",
+  "samples": [
+   "Get and transform the Visual backing a XAML element",
+   "Attach a Composition child Visual and position it with AnchorPoint",
+   "Apply multiple transforms with TransformMatrix",
+   "Clip a XAML element through its Composition Visual"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/windows-app-sdk/composition"
+ },
+ {
+  "id": "connectedanimation",
+  "name": "Connected Animation",
+  "description": "Connected animations continue elements during page navigation and help the user maintain their context between views.",
+  "group": "Motion",
+  "samples": [
+   "A connected animation between a list page and a detail page",
+   "A connected animation between elements on the same page",
+   "A simple connected animation",
+   "Connected animation with ItemsRepeater"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.connectedanimation"
+ },
+ {
+  "id": "contentdialog",
+  "name": "ContentDialog",
+  "description": "A dialog box that can be customized to contain any XAML content.",
+  "group": "Dialogs & flyouts",
+  "samples": [
+   "A basic content dialog with content.",
+   "A content dialog without a default button."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.contentdialog"
+ },
+ {
+  "id": "contentisland",
+  "name": "ContentIsland",
+  "description": "Create ContentIslands to host other frameworks in your app.",
+  "group": "System",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.contentisland"
+ },
+ {
+  "id": "customusercontrols",
+  "name": "Custom & User Controls",
+  "description": "Create reusable UI components with custom functionality and appearance.",
+  "group": "Fundamentals",
+  "samples": [
+   "Counter Control with Increment/Decrement Mode",
+   "Basic Custom Password Box with Validation",
+   "Temperature Converter UserControl example"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/winui/winui3/xaml-templated-controls-winui-3"
+ },
+ {
+  "id": "customxamlconditionals",
+  "name": "XAML Conditions",
+  "description": "Define custom XAML conditions evaluated at parse time using IXamlCondition.",
+  "group": "Fundamentals",
+  "samples": [
+   "Conditional elements",
+   "Conditional attributes",
+   "Conditional Setters in a Style"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.markup.ixamlcondition"
+ },
+ {
+  "id": "datepicker",
+  "name": "DatePicker",
+  "description": "A control that lets a user pick a date value.",
+  "group": "Date & time",
+  "samples": [
+   "A simple DatePicker with a header.",
+   "A DatePicker with day formatted and year hidden."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.datepicker"
+ },
+ {
+  "id": "dropdownbutton",
+  "name": "DropDownButton",
+  "description": "A button that displays a flyout of choices when clicked.",
+  "group": "Basic input",
+  "samples": [
+   "Simple DropDownButton",
+   "DropDownButton with Icons"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.dropdownbutton"
+ },
+ {
+  "id": "easingfunction",
+  "name": "Easing Functions",
+  "description": "Easing is a way to manipulate the velocity of an object as it animates.",
+  "group": "Motion",
+  "samples": [
+   "Standard Easing Function",
+   "Accelerate Easing Function",
+   "Decelerate Easing Function"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.animation.easingfunctionbase"
+ },
+ {
+  "id": "expander",
+  "name": "Expander",
+  "description": "A container with a header that can be expanded to show a body with more content.",
+  "group": "Layout",
+  "samples": [
+   "An Expander with text in the header and content areas",
+   "Modifying Expanders content alignment"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.expander"
+ },
+ {
+  "id": "flipview",
+  "name": "FlipView",
+  "description": "Presents a collection of items that the user can flip through, one item at a time.",
+  "group": "Collections",
+  "samples": [
+   "A simple FlipView with items declared inline.",
+   "Vertical FlipView"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.flipview"
+ },
+ {
+  "id": "flyout",
+  "name": "Flyout",
+  "description": "Shows contextual information and enables user interaction.",
+  "group": "Dialogs & flyouts",
+  "samples": [
+   "A button with a flyout"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.flyout"
+ },
+ {
+  "id": "geometry",
+  "name": "Geometry",
+  "description": "Clear geometric design ensures visual coherence and structure.",
+  "group": "Design",
+  "samples": [
+   "Geometry"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/design/signature-experiences/geometry"
+ },
+ {
+  "id": "grid",
+  "name": "Grid",
+  "description": "A layout panel that supports arranging child elements in rows and columns. ",
+  "group": "Layout",
+  "samples": [
+   "A 3x3 Grid control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.grid"
+ },
+ {
+  "id": "gridview",
+  "name": "GridView",
+  "description": "A control that presents a collection of items in rows and columns.",
+  "group": "Collections",
+  "samples": [
+   "Basic GridView with Simple DataTemplate",
+   "GridView with Layout Customization",
+   "Content inside of a GridView."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.gridview"
+ },
+ {
+  "id": "hyperlinkbutton",
+  "name": "HyperlinkButton",
+  "description": "A button that appears as hyperlink text, and can navigate to a URI or handle a Click event.",
+  "group": "Basic input",
+  "samples": [
+   "A hyperlink button that navigates to a URI.",
+   "A hyperlink button that handles a Click event."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.hyperlinkbutton"
+ },
+ {
+  "id": "iconelement",
+  "name": "IconElement",
+  "description": "Represents icon controls that use different image types as its content.",
+  "group": "Styles",
+  "samples": [
+   "A BitmapIcon with a multicolor bitmap image",
+   "A FontIcon using a glyph from a specific font family in a button",
+   "A ImageIcon using a bitmap image in a button",
+   "A ImageIcon using a SVG image in a button",
+   "A PathIcon in a button",
+   "A SymbolIcon in a button"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.bitmapicon"
+ },
+ {
+  "id": "iconography",
+  "name": "Iconography",
+  "description": "Icons are a visual design language that can be used to communicate information quickly and effectively.",
+  "group": "Design",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/apps/design/iconography#system-icons"
+ },
+ {
+  "id": "image",
+  "name": "Image",
+  "description": "A control to display image content.",
+  "group": "Media",
+  "samples": [
+   "A basic image from a local file.",
+   "An image decoded to the rendering size",
+   "Image stretching.",
+   "Nine grid images.",
+   "An SVG image.",
+   "Animated GIF playback."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.image"
+ },
+ {
+  "id": "implicittransition",
+  "name": "Implicit Transitions",
+  "description": "Use Implicit Transitions to automatically animate changes to properties.",
+  "group": "Motion",
+  "samples": [
+   "Automatically animate changes to Opacity",
+   "Automatically animate changes to Rotation",
+   "Automatically animate changes to Scale",
+   "Automatically animate changes to Translation",
+   "Implicitly animate when the Background changes",
+   "Implicitly animate when the Grid's theme changes"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.uielement.transitions"
+ },
+ {
+  "id": "infobadge",
+  "name": "InfoBadge",
+  "description": "An non-intrusive UI to display notifications or bring focus to an area.",
+  "group": "Status & info",
+  "samples": [
+   "InfoBadge embedded in NavigationView",
+   "Different InfoBadge Styles",
+   "Placing an InfoBadge Inside Another Control",
+   "InfoBadge with Dynamic Value"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.infobadge"
+ },
+ {
+  "id": "infobar",
+  "name": "InfoBar",
+  "description": "An inline message to display app-wide status change information.",
+  "group": "Status & info",
+  "samples": [
+   "A closable InfoBar with options to change its Severity.",
+   "A closable InfoBar with a long or short message and various buttons",
+   "A closable InfoBar with options to display the close button and icon"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.infobar"
+ },
+ {
+  "id": "inkcanvas",
+  "name": "InkCanvas / InkToolbar",
+  "description": "Draw with pen, touch, or mouse and choose tools with an InkToolbar.",
+  "group": "Media",
+  "samples": [
+   "Draw and configure an InkCanvas.",
+   "Choose which tools appear in an InkToolbar and select the active tool.",
+   "Save, clear, and restore ink strokes."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.inkcanvas"
+ },
+ {
+  "id": "itemsrepeater",
+  "name": "ItemsRepeater",
+  "description": "A flexible, primitive control for data-driven layouts.",
+  "group": "Collections",
+  "samples": [
+   "Basic, non-interactive items laid out by ItemsRepeater",
+   "Virtualizing, scrollable list of items laid out by ItemsRepeater",
+   "Use FlowLayout with ItemsRepeater to wrap and virtualize a large collection.",
+   "ItemsRepeater with mixed-type collection",
+   "Animated Scrolling and Content Display",
+   "Virtualized, Content-Heavy Layout with Filtering and Sorting"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.itemsrepeater"
+ },
+ {
+  "id": "itemsview",
+  "name": "ItemsView",
+  "description": "A control that presents a collection of items using various layouts.",
+  "group": "Collections",
+  "samples": [
+   "Basic ItemsView",
+   "ItemsView with swappable layouts",
+   "ItemsView item invocation and selection"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.itemsview"
+ },
+ {
+  "id": "jumplist",
+  "name": "JumpList",
+  "description": "Add custom tasks and groups to the app's taskbar jump list.",
+  "group": "Shell",
+  "samples": [
+   "Adding tasks to the jump list",
+   "Adding items to a custom group"
+  ],
+  "docs": "https://learn.microsoft.com/uwp/api/windows.ui.startscreen.jumplist"
+ },
+ {
+  "id": "layoutpanel",
+  "name": "LayoutPanel",
+  "description": "A panel that uses a Layout object to measure and arrange its children.",
+  "group": "Layout",
+  "samples": [
+   "LayoutPanel lets a custom Layout arrange ordinary panel children."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.layoutpanel"
+ },
+ {
+  "id": "line",
+  "name": "Line",
+  "description": "Draws a straight line between two points.",
+  "group": "Styles",
+  "samples": [
+   "Line",
+   "Polyline",
+   "Path",
+   "GeometryGroup"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.shapes"
+ },
+ {
+  "id": "listview",
+  "name": "ListView",
+  "description": "A control that presents a collection of items in a vertical list.",
+  "group": "Collections",
+  "samples": [
+   "Basic ListView with Simple DataTemplate",
+   "ListView with Selection Support",
+   "ListViews with Drag, Drop, and Reordering Support",
+   "ListView with Grouped Headers",
+   "ListView with filtering",
+   "ListView for Messaging or Data Logging",
+   "ListView with Images",
+   "ListView with context menus",
+   "Save and restore the scroll position using ListViewPersistenceHelper.",
+   "Scroll a ListView programmatically with ScrollIntoView."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.listview"
+ },
+ {
+  "id": "mapcontrol",
+  "name": "MapControl",
+  "description": "Displays a symbolic map of the Earth.",
+  "group": "Media",
+  "samples": [
+   "Showing a pin on the map"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.mapcontrol"
+ },
+ {
+  "id": "mediaplayerelement",
+  "name": "MediaPlayerElement",
+  "description": "A control to display video and image content.",
+  "group": "Media",
+  "samples": [
+   "A MediaPlayerElement with transport controls.",
+   "A MediaPlayerElement that autoplays the video.",
+   "Add a custom command to the transport controls"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.MediaPlayerElement"
+ },
+ {
+  "id": "menubar",
+  "name": "MenuBar",
+  "description": "A classic menu, allowing the display of MenuItems containing MenuFlyoutItems.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "A simple MenuBar",
+   "MenuBar with keyboard accelerators",
+   "MenuBar with submenus, separators, and radio items"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.MenuBar"
+ },
+ {
+  "id": "menuflyout",
+  "name": "MenuFlyout",
+  "description": "Shows a contextual list of simple commands or options.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "An AppBarButton with a MenuFlyout.",
+   "A MenuFlyout with ToggleMenuFlyoutItems and MenuFlyoutSeparator.",
+   "A MenuFlyout with cascading menus.",
+   "A MenuFlyout with SplitMenuFlyoutItems.",
+   "A MenuFlyout with icons.",
+   "A MenuFlyout with icons and Keyboard Accelerators.",
+   "A MenuFlyout with RadioMenuFlyoutItems"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.menuflyout"
+ },
+ {
+  "id": "navigationview",
+  "name": "NavigationView",
+  "description": "Common vertical layout for top-level areas of your app via a collapsible navigation menu.",
+  "group": "Navigation",
+  "samples": [
+   "NavigationView with default PaneDisplayMode",
+   "NavigationView with PaneDisplayMode set to Top",
+   "NavigationView that switches pane orientation based on window width",
+   "Tying selection and focus - Tabs",
+   "Data binding",
+   "NavigationView with Footer Menu Items",
+   "Hierarchical NavigationView",
+   "API in action"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.NavigationView"
+ },
+ {
+  "id": "numberbox",
+  "name": "NumberBox",
+  "description": "A text control used for numeric input and evaluation of algebraic equations.",
+  "group": "Text",
+  "samples": [
+   "A NumberBox that evaluates expressions.",
+   "A NumberBox with a spin button.",
+   "A formatted NumberBox that rounds to the nearest 0.25."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.numberbox"
+ },
+ {
+  "id": "pagercontrol",
+  "name": "PagerControl",
+  "description": "A control that lets users navigate through a numbered collection of pages.",
+  "group": "Scrolling",
+  "samples": [
+   "A basic pager",
+   "Pager display modes",
+   "Unbounded pagers"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pagercontrol?view=windows-app-sdk-2.0-experimental&preserve-view=true"
+ },
+ {
+  "id": "pagetransition",
+  "name": "Page Transitions",
+  "description": "Page transitions provide visual feedback about the relationship between pages.",
+  "group": "Motion",
+  "samples": [
+   "Page transitions"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Media.Animation.NavigationThemeTransition"
+ },
+ {
+  "id": "parallaxview",
+  "name": "ParallaxView",
+  "description": "A container control that provides the parallax effect when scrolling.",
+  "group": "Motion",
+  "samples": [
+   "Parallax on a ListView",
+   "Parallax with a ScrollView"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.Parallaxview"
+ },
+ {
+  "id": "passwordbox",
+  "name": "PasswordBox",
+  "description": "A control for entering passwords.",
+  "group": "Text",
+  "samples": [
+   "A simple PasswordBox.",
+   "A PasswordBox with header, placeholder text and custom character.",
+   "A PasswordBox with reveal mode."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.passwordbox"
+ },
+ {
+  "id": "personpicture",
+  "name": "PersonPicture",
+  "description": "Displays the picture of a person/contact.",
+  "group": "Media",
+  "samples": [
+   "Select different looks for the person picture."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.PersonPicture"
+ },
+ {
+  "id": "pipspager",
+  "name": "PipsPager",
+  "description": "A control to let the user navigate through a paginated collection when the page numbers do not need to be visually known.",
+  "group": "Scrolling",
+  "samples": [
+   "PipsPager integrated with a FlipView",
+   "PipsPager with options to change its orientation, button visibility, and wrap mode."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pipspager"
+ },
+ {
+  "id": "pivot",
+  "name": "Pivot",
+  "description": "Presents information from different sources in a tabbed view.",
+  "group": "Navigation",
+  "samples": [
+   "A basic pivot."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.pivot"
+ },
+ {
+  "id": "popup",
+  "name": "Popup",
+  "description": "A UI element displaying temporary content over existing interface.",
+  "group": "Dialogs & flyouts",
+  "samples": [
+   "Popup with Offset Positioning"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.primitives.popup"
+ },
+ {
+  "id": "progressbar",
+  "name": "ProgressBar",
+  "description": "Shows the apps progress on a task, or that the app is performing ongoing work that doesn't block user interaction.",
+  "group": "Status & info",
+  "samples": [
+   "An indeterminate progress bar.",
+   "A determinate progress bar."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.ProgressBar"
+ },
+ {
+  "id": "progressring",
+  "name": "ProgressRing",
+  "description": "Shows the apps progress on a task, or that the app is performing ongoing work that does block user interaction.",
+  "group": "Status & info",
+  "samples": [
+   "An indeterminate progress ring.",
+   "A determinate progress ring."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.progressring"
+ },
+ {
+  "id": "pulltorefresh",
+  "name": "PullToRefresh",
+  "description": "Provides the ability to pull on a collection of items in a list/grid to refresh the contents of the collection.",
+  "group": "Collections",
+  "samples": [
+   "Basic PullToRefresh",
+   "Custom Icon PullToRefresh"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.RefreshContainer"
+ },
+ {
+  "id": "radialgradientbrush",
+  "name": "RadialGradientBrush",
+  "description": "A brush to show radial gradients.",
+  "group": "Styles",
+  "samples": [
+   "RadialGradientBrush Sample"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.RadialGradientBrush"
+ },
+ {
+  "id": "radiobutton",
+  "name": "RadioButton",
+  "description": "A control that allows a user to select a single option from a group of options.",
+  "group": "Basic input",
+  "samples": [
+   "A group of RadioButton controls in a RadioButtons group.",
+   "Two RadioButtons controls with strings as options."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.radiobutton"
+ },
+ {
+  "id": "ratingcontrol",
+  "name": "RatingControl",
+  "description": "Rate something 1 to 5 stars.",
+  "group": "Basic input",
+  "samples": [
+   "A simple RatingControl",
+   "PlaceholderValue of RatingControl"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.RatingControl"
+ },
+ {
+  "id": "relativepanel",
+  "name": "RelativePanel",
+  "description": "A panel that uses relationships between elements to define layout.",
+  "group": "Layout",
+  "samples": [
+   "A RelativePanel control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.relativepanel"
+ },
+ {
+  "id": "repeatbutton",
+  "name": "RepeatButton",
+  "description": "A button that raises its Click event repeatedly from the time it's pressed until it's released.",
+  "group": "Basic input",
+  "samples": [
+   "A simple RepeatButton with text content."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.primitives.repeatbutton"
+ },
+ {
+  "id": "richeditbox",
+  "name": "RichEditBox",
+  "description": "A rich text editing control that supports formatted text, hyperlinks, and other rich content.",
+  "group": "Text",
+  "samples": [
+   "A simple text editor using RichEditBox.",
+   "Customizing RichEditBox's CommandBarFlyout - Adding 'Share'",
+   "A custom editor with RichEditBox.",
+   "Rich edit box in math mode",
+   "Working with MathML in RichEditBox"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richeditbox"
+ },
+ {
+  "id": "richtextblock",
+  "name": "RichTextBlock",
+  "description": "A control that displays formatted text, hyperlinks, inline images, and other rich content.",
+  "group": "Text",
+  "samples": [
+   "A simple RichTextBlock.",
+   "A RichTextBlock with a custom selection highlight color.",
+   "A RichTextBlock with overflow.",
+   "RichTextBlock with custom TextHighlighting"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richtextblock"
+ },
+ {
+  "id": "scratchpad",
+  "name": "Scratch Pad",
+  "description": "Scratch pad for testing simple XAML markup",
+  "group": "Fundamentals",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.markup.xamlreader"
+ },
+ {
+  "id": "scrollview",
+  "name": "ScrollView",
+  "description": "A container control that lets the user pan and zoom its content.",
+  "group": "Scrolling",
+  "samples": [
+   "Content inside of a ScrollView.",
+   "Constant velocity scrolling.",
+   "Programmatic scroll with custom animation."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.scrollview"
+ },
+ {
+  "id": "scrollviewer",
+  "name": "ScrollViewer",
+  "description": "A container control that lets the user pan and zoom its content.",
+  "group": "Scrolling",
+  "samples": [
+   "Content inside of a ScrollViewer."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.scrollviewer"
+ },
+ {
+  "id": "selectorbar",
+  "name": "SelectorBar",
+  "description": "Presents information from a small set of different sources. The user can pick one of them.",
+  "group": "Navigation",
+  "samples": [
+   "A Basic SelectorBar",
+   "SelectorBar with Frame Slide Transitions",
+   "SelectorBar Displaying Different Collections Using ItemsView"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.selectorbar"
+ },
+ {
+  "id": "semanticzoom",
+  "name": "SemanticZoom",
+  "description": "Lets the user zoom between two different views of a collection, making it easier to navigate through large collections of items.",
+  "group": "Scrolling",
+  "samples": [
+   "A simple SemanticZoom"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.semanticzoom"
+ },
+ {
+  "id": "shape",
+  "name": "Shape",
+  "description": "How to draw shapes, such as ellipses, rectangles, and polygons.",
+  "group": "Styles",
+  "samples": [
+   "Ellipse",
+   "Rectangle",
+   "Polygon"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.shapes"
+ },
+ {
+  "id": "slider",
+  "name": "Slider",
+  "description": "A control that lets the user select from a range of values by moving a Thumb control along a track.",
+  "group": "Basic input",
+  "samples": [
+   "A simple Slider.",
+   "A Slider with range and steps specified.",
+   "A Slider with tick marks.",
+   "A vertical slider with range and tick marks specified."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.slider"
+ },
+ {
+  "id": "sound",
+  "name": "Sound",
+  "description": "A code-behind only API that enables 2D and 3D UI sounds on all XAML controls.",
+  "group": "Media",
+  "samples": [
+   "Toggling Sound",
+   "Toggling Spatial Audio",
+   "Play Specific System Sound"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.elementsoundplayer"
+ },
+ {
+  "id": "spacing",
+  "name": "Spacing",
+  "description": "Thoughtful spacing design enhances readability and flow.",
+  "group": "Design",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/apps/design/basics/content-basics"
+ },
+ {
+  "id": "splitbutton",
+  "name": "SplitButton",
+  "description": "A two-part button that displays a flyout when its secondary part is clicked.",
+  "group": "Basic input",
+  "samples": [
+   "A SplitButton controlling text color in a RichEditBox",
+   "A SplitButton with text"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.splitbutton"
+ },
+ {
+  "id": "splitview",
+  "name": "SplitView",
+  "description": "A container that has 2 content areas, with multiple display options for the pane.",
+  "group": "Layout",
+  "samples": [
+   "A basic SplitView."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.splitview"
+ },
+ {
+  "id": "stackpanel",
+  "name": "StackPanel",
+  "description": "A layout panel that arranges child elements into a single line that can be oriented horizontally or vertically.",
+  "group": "Layout",
+  "samples": [
+   "A StackPanel control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.stackpanel"
+ },
+ {
+  "id": "standarduicommand",
+  "name": "StandardUICommand",
+  "description": "A StandardUICommand is a built-in 'XamlUICommand' which represents a commonly used command, e.g. 'Save'.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "Exposing a command in multiple controls using StandardUICommand"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/ui/controls/commanding#command-experiences-using-the-standarduicommand-class"
+ },
+ {
+  "id": "storagepickers",
+  "name": "Storage pickers",
+  "description": "Select files and folders with modern system pickers.",
+  "group": "System",
+  "samples": [
+   "Pick single file",
+   "Pick multiple files",
+   "Save file",
+   "Pick folder",
+   "Pick a file and display its thumbnail"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker"
+ },
+ {
+  "id": "swipecontrol",
+  "name": "SwipeControl",
+  "description": "Touch gesture for quick menu actions on items.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "Swipe right to reveal actions",
+   "Swipe left to invoke an execute",
+   "Custom Swipe in a ListView",
+   "Gradient Background",
+   "Custom icons"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.swipecontrol"
+ },
+ {
+  "id": "systembackdropelement",
+  "name": "SystemBackdropElement",
+  "description": "An element to host system backdrop materials.",
+  "group": "Styles",
+  "samples": [],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.systembackdropelement"
+ },
+ {
+  "id": "systembackdrops",
+  "name": "System Backdrops (Mica/Acrylic)",
+  "description": "System backdrops, like Mica and Acrylic, for app windows.",
+  "group": "Styles",
+  "samples": [
+   "Backdrop types",
+   "MicaController",
+   "DesktopAcrylicController"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.systembackdrop"
+ },
+ {
+  "id": "tableview",
+  "name": "TableView",
+  "description": "A preview control for presenting and editing virtualized tabular data.",
+  "group": "Collections",
+  "samples": [
+   "A basic TableView",
+   "Filtering and grouping rows",
+   "Showing hierarchical rows",
+   "Customizing cells with data templates",
+   "Editing cells and validating changes",
+   "Adding context menus to cells, rows, and headers",
+   "Updating rows from live data",
+   "An advanced TableView"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular.tableview"
+ },
+ {
+  "id": "tabview",
+  "name": "TabView",
+  "description": "A control that displays a collection of tabs that can be used to display several documents.",
+  "group": "Navigation",
+  "samples": [
+   "A TabView with support for adding, closing, and rearranging tabs",
+   "A TabView with TabViewItems defined in markup",
+   "A TabView bound to a collection of MyData objects",
+   "A TabView with keyboarding support",
+   "You can put custom content in TabStripHeader and TabStripFooter",
+   "Tab widths can either be equally sized, sized to the content of the tab, or sized to only show the icon when unselected",
+   "The close button can be persistent or only visible on hover",
+   "TabView with color tab icons",
+   "A TabView with accent colored TabStrip background",
+   "Complete TabView windowing sample"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabview"
+ },
+ {
+  "id": "teachingtip",
+  "name": "TeachingTip",
+  "description": "A content-rich flyout for guiding users and enabling teaching moments.",
+  "group": "Dialogs & flyouts",
+  "samples": [
+   "Show a targeted TeachingTip on a button.",
+   "Show a non-targeted TeachingTip with buttons.",
+   "Show a targeted TeachingTip with hero content on a button."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.teachingtip"
+ },
+ {
+  "id": "templates",
+  "name": "Templates",
+  "description": "Customize controls' visuals, item layouts, and data presentation in XAML.",
+  "group": "Fundamentals",
+  "samples": [
+   "Customize the look of a TextBox with a ControlTemplate",
+   "Customize a ComboBox's ItemTemplate using a DataTemplate",
+   "Create a DataTemplate in code",
+   "Customize an ItemsControl with an ItemsPanelTemplate"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/platform/xaml/xaml-control-templates"
+ },
+ {
+  "id": "textblock",
+  "name": "TextBlock",
+  "description": "A lightweight control for displaying small amounts of text.",
+  "group": "Text",
+  "samples": [
+   "A simple TextBlock.",
+   "A TextBlock with a style applied.",
+   "A TextBlock with various properties set.",
+   "A TextBlock with inline text elements.",
+   "A selectable TextBlock"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textblock"
+ },
+ {
+  "id": "textbox",
+  "name": "TextBox",
+  "description": "A single-line or multi-line plain text field.",
+  "group": "Text",
+  "samples": [
+   "A simple TextBox.",
+   "A TextBox with a header and placeholder text.",
+   "A read-only TextBox with various properties set.",
+   "A multi-line TextBox with spell checking and custom selection highlight color."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textbox"
+ },
+ {
+  "id": "themeshadow",
+  "name": "ThemeShadow",
+  "description": "Adds a depth-aware shadow to UI elements using system lighting.",
+  "group": "Styles",
+  "samples": [
+   "ThemeShadow applied to a Border"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/ui/shadows"
+ },
+ {
+  "id": "themetransition",
+  "name": "Theme Transitions",
+  "description": "Theme transitions are pre-packaged, easy-to-apply animations.",
+  "group": "Motion",
+  "samples": [
+   "Use the EntranceThemeTransition when adding items to your page.",
+   "Use the RepositionThemeTransition to react to layout changes.",
+   "Use ContentThemeTransition to animate content refreshes.",
+   "Use AddDeleteThemeTransition to animate adding and removing items from a collection.",
+   "Use PopupThemeTransition to animate opening and closing a popup."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.uielement.transitions"
+ },
+ {
+  "id": "timepicker",
+  "name": "TimePicker",
+  "description": "A configurable control that lets a user pick a time value.",
+  "group": "Date & time",
+  "samples": [
+   "A simple TimePicker that uses the clock format for the user's region.",
+   "A TimePicker with a header and minute increments specified.",
+   "Use ClockIdentifier to override the regional clock format."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.timepicker"
+ },
+ {
+  "id": "titlebar",
+  "name": "TitleBar",
+  "description": "An example showing how to use the default TitleBar control.",
+  "group": "Windowing",
+  "samples": [
+   "TitleBar configuration",
+   "TitleBar drag regions",
+   "End to end TitleBar sample"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.titlebar"
+ },
+ {
+  "id": "togglebutton",
+  "name": "ToggleButton",
+  "description": "A button that can be switched between two states like a CheckBox.",
+  "group": "Basic input",
+  "samples": [
+   "A simple ToggleButton with text content."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.primitives.togglebutton"
+ },
+ {
+  "id": "togglesplitbutton",
+  "name": "ToggleSplitButton",
+  "description": "A version of the SplitButton where the activation target toggles on/off.",
+  "group": "Basic input",
+  "samples": [
+   "Using ToggleSplitButton to control bulleted list functionality in RichEditBox"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.togglesplitbutton"
+ },
+ {
+  "id": "toggleswitch",
+  "name": "ToggleSwitch",
+  "description": "A switch that can be toggled between 2 states.",
+  "group": "Basic input",
+  "samples": [
+   "A simple ToggleSwitch.",
+   "A ToggleSwitch with custom header and content."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.toggleswitch"
+ },
+ {
+  "id": "tooltip",
+  "name": "ToolTip",
+  "description": "Displays information for an element in a pop-up window.",
+  "group": "Status & info",
+  "samples": [
+   "A button with a simple ToolTip.",
+   "A TextBlock with an offset ToolTip.",
+   "An Image with a ToolTip using PlacementRect."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tooltip"
+ },
+ {
+  "id": "treeview",
+  "name": "TreeView",
+  "description": "The  TreeView control is a hierarchical list pattern with expanding and collapsing nodes that contain nested items.",
+  "group": "Collections",
+  "samples": [
+   "A simple TreeView with drag and drop support",
+   "A TreeView with Multi-selection enabled",
+   "A TreeView with DataBinding Using ItemSource",
+   "A TreeView with ItemTemplateSelector"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.TreeView"
+ },
+ {
+  "id": "typography",
+  "name": "Typography",
+  "description": "Typography design guides attention with intuitive fonts and hierarchy.",
+  "group": "Design",
+  "samples": [
+   "Type ramp"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/design/signature-experiences/typography"
+ },
+ {
+  "id": "variablesizedwrapgrid",
+  "name": "VariableSizedWrapGrid",
+  "description": "A layout panel that supports arranging child elements in rows and columns. Each child element can span multiple rows and columns.",
+  "group": "Layout",
+  "samples": [
+   "A VariableSizedWrapGrid control."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.variablesizedwrapgrid"
+ },
+ {
+  "id": "viewbox",
+  "name": "Viewbox",
+  "description": "A container control that scales its content to a specified size.",
+  "group": "Layout",
+  "samples": [
+   "Content inside of a Viewbox."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.Viewbox"
+ },
+ {
+  "id": "webview2",
+  "name": "WebView2",
+  "description": "A Microsoft Edge (Chromium) based control that hosts HTML content in an app.",
+  "group": "Media",
+  "samples": [
+   "A simple WebView2"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.webview2"
+ },
+ {
+  "id": "windowing",
+  "name": "Window",
+  "description": "Create top-level XAML windows and configure their client-area size.",
+  "group": "Windowing",
+  "samples": [
+   "Create a single-threaded top-level Window.",
+   "Configure the client size and constraints"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/ui/windowing-overview"
+ },
+ {
+  "id": "wrappanel",
+  "name": "WrapPanel",
+  "description": "A layout panel that arranges child elements in rows or columns and automatically wraps them onto new lines.",
+  "group": "Layout",
+  "samples": [
+   "A WrapPanel that automatically wraps items when they reach the panel boundary.",
+   "A WrapPanel that can stretch its final item to fill the remaining space."
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.wrappanel?view=windows-app-sdk-2.0-experimental&preserve-view=true"
+ },
+ {
+  "id": "xamlcompinterop",
+  "name": "Animation interop",
+  "description": "XAML and Composition interop allows you to animate elements using expressions, natural animations, and more.",
+  "group": "Motion",
+  "samples": [
+   "Use a natural motion composition animation on a UIElement",
+   "ExpressionAnimation on an Ellipse element",
+   "Driving several related animations together using ExpressionAnimation",
+   "Reference ActualSize in ExpressionAnimations to make novel layouts based on size",
+   "Reference ActualOffset and ActualSize in ExpressionAnimations to position elements relative to each other"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/design/signature-experiences/motion"
+ },
+ {
+  "id": "xamlresources",
+  "name": "Resources",
+  "description": "Reusable definitions for shared values to ensure consistency and maintainability.",
+  "group": "Fundamentals",
+  "samples": [
+   "XamlResources",
+   "StaticResource versus ThemeResource",
+   "Define a new theme resource",
+   "Set a ThemeResource from code"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/platform/xaml/xaml-resource-dictionary"
+ },
+ {
+  "id": "xamlstyles",
+  "name": "Style",
+  "description": "A XAML style is a Reusable property settings to define consistent UI design elements.",
+  "group": "Fundamentals",
+  "samples": [
+   "Creating and applying a style",
+   "Style without a key (implicit style)"
+  ],
+  "docs": "https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.style"
+ },
+ {
+  "id": "xamluicommand",
+  "name": "XamlUICommand",
+  "description": "An object which is used to define the look and feel of a given command.",
+  "group": "Menus & toolbars",
+  "samples": [
+   "Creating a reusable command with XamlUICommand"
+  ],
+  "docs": "https://learn.microsoft.com/windows/apps/develop/ui/controls/commanding#command-experiences-using-the-xamluicommand-class"
+ }
+]

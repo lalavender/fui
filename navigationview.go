@@ -27,6 +27,9 @@ type NavigationViewProps struct {
 	OnSelect func(key, url string)
 	// Content builds the page beside the pane.
 	Content func(*Context)
+	// Header builds a band under the title, above the rows, as a search
+	// field of the app's own.
+	Header func(*Context)
 }
 
 // NavigationView creates the Fluent navigation of s: a pane on the left
@@ -65,14 +68,20 @@ func NavigationView(c *Context, s *NavigationState, p ...NavigationViewProps) ui
 			BorderWidth(0, 1, 0, 0).BorderColor(t.C.NeutralStroke2)
 		pane.Children(func() {
 			navigationHeader(c, s, props)
-			rows := ui.Column(c.Context).FillWidth().Grow(1).Shrink(1).
-				Role(ui.RoleNavigation).
-				Label(firstNonEmpty(props.Title, "Navigation")).
-				FocusGroup(ui.Vertical)
-			rows.Children(func() {
-				navigationNodes(c, s, s.Items, 0, props.OnSelect)
-				ui.Spacer(c.Context)
-				navigationNodes(c, s, footer, 0, props.OnSelect)
+			if props.Header != nil {
+				props.Header(c)
+			}
+			scroll := ui.Scroll(c.Context).Grow(1).Shrink(1)
+			scroll.Children(func() {
+				rows := ui.Column(c.Context).FillWidth().
+					Role(ui.RoleNavigation).
+					Label(firstNonEmpty(props.Title, "Navigation")).
+					FocusGroup(ui.Vertical)
+				rows.Children(func() {
+					navigationNodes(c, s, s.Items, 0, props.OnSelect)
+					ui.Spacer(c.Context)
+					navigationNodes(c, s, footer, 0, props.OnSelect)
+				})
 			})
 		})
 		content := ui.Scroll(c.Context).Grow(1).Shrink(1).FillHeight().
