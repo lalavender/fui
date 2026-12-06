@@ -3,7 +3,7 @@
 The Fluent 2 (v9) component set, as MyGo builders, plus the Fluent v8
 components that have no v9 counterpart. Every builder takes
 `*fui.Context` first and returns a `ui.Element`. [REFERENCE.md](REFERENCE.md)
-lists every public type with the Go symbol that implements it.
+lists every registered component.
 
 ## Fluent 2
 

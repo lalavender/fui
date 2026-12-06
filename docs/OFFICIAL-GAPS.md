@@ -155,6 +155,6 @@ Ranked for a Fluent 2 web library first, legacy parity second.
 6. WinUI extras only for Windows-native parity: PipsPager, SelectorBar,
    AnimatedIcon, RepeatButton.
 
-The 95-type component set in [REFERENCE.md](REFERENCE.md) is complete.
+The component set in [REFERENCE.md](REFERENCE.md) is complete.
 The gap above is the distance to Microsoft's own catalogs, which cover
 several frameworks over ten years.

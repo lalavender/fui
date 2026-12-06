@@ -6,9 +6,9 @@ v8 components that have no v9 counterpart. Every component is drawn by
 MyGo on the GPU, with no webview, no JavaScript and no dependencies beyond
 MyGo itself.
 
-The library is 146 exported builders over 95 component types.
-[docs/REFERENCE.md](docs/REFERENCE.md) lists every type and its Go symbol,
-and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) the layering.
+The exported builders and the registered component set are in
+[docs/REFERENCE.md](docs/REFERENCE.md), the layering in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ![The gallery, light theme](docs/screenshots/light-overview.png)
 
@@ -74,7 +74,7 @@ type ramp, and the toolkit theme set on the context.
 
 ## Components
 
-146 exported builders, grouped by family below. A few types carry a
+The exported builders, grouped by family below. A few types carry a
 second name as a thin alias with a doc comment: `TextBox` for `Input`,
 `ComboBox` for `Combobox`, `SpinBox` for `SpinButton`,
 `MultilineTextBox` for `Textarea`.
@@ -118,7 +118,7 @@ nothing.
 
     go test ./...
 
-156 tests run through `ui.NewTester`, which clicks, types and presses
+The suite runs through `ui.NewTester`, which clicks, types and presses
 keys in a window that never opens, then asserts what the user sees. The
 component table is checked against the code as well: a type that is
 unmapped, or a mapped symbol that is not registered, fails the suite.

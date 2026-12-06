@@ -13,5 +13,5 @@ import (
 
 func main() {
 	fmt.Print(fui.ComponentTable())
-	fmt.Fprintln(os.Stderr, len(fui.ReferenceComponents), "components")
+	fmt.Fprintln(os.Stderr, len(fui.ComponentRegistry), "components")
 }

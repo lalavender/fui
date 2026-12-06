@@ -182,6 +182,11 @@ or to the toolkit facility that provides it, with a status:
 - `internal`, the type is a building block; the note names the Go
   primitive that replaced it.
 
+`docs/REFERENCE.md` is the inventory an app reads: every component the
+registry holds, with the note its table row carries.
+`go run ./cmd/reference-doc` writes it, and `TestComponentTableMatchesDoc`
+fails when the file and the registry disagree.
+
 `TestReferenceTableCoversEveryType` reads both files and fails when a
 listed type is missing from the table, when a mapped Go symbol is not in
 the component registry, or when a row lacks a note for a non-implemented
